@@ -5,7 +5,8 @@
 //   - the template's XR Origin in one chair (you), facing the table
 //   - two placeholder colleagues (Colleague_A, Colleague_B), each with a 3D AudioSource on the head
 //   - an invisible Agent above the table with its own 3D AudioSource (the non-embodied voice)
-//   - an AudioTest object that plays a tone from each speaker in turn, to check spatial audio
+//   - an AudioTest object that plays a tone from each speaker in turn, to check spatial audio (off by default)
+//   - a VoicePipeline object: hold A (or Space), talk, and the Agent answers out loud
 
 using System.Collections.Generic;
 using UnityEditor;
@@ -86,6 +87,14 @@ public static class MeetingRoomBuilder
         var agent = new GameObject("Agent");
         agent.transform.position = new Vector3(0f, 1.4f, 0f);
         var agentSource = AddSpatialSource(agent);
+        var agentVoice = agent.AddComponent<AgentVoice>();
+
+        // Voice pipeline: push-to-talk -> transcribe -> reply -> speech -> agent's cue and voice
+        var pipeline = new GameObject("VoicePipeline");
+        var client = pipeline.AddComponent<OpenAIClient>();
+        var ptt = pipeline.AddComponent<PushToTalk>();
+        ptt.client = client;
+        ptt.agent = agentVoice;
 
         // You: the template's XR Origin, placed at your chair and facing the table
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(XROriginPrefabPath);
@@ -103,6 +112,7 @@ public static class MeetingRoomBuilder
         // Spatial audio check
         var test = new GameObject("AudioTest").AddComponent<SpatialAudioTest>();
         test.speakers = new[] { headA, headB, agentSource };
+        test.runOnStart = false; // tick "Run On Start" on AudioTest to hear the tones again
 
         EnsureFolder("Assets/Scenes");
         EditorSceneManager.SaveScene(scene, ScenePath);

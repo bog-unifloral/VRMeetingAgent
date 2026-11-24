@@ -103,3 +103,6 @@ InitTestScene*.unity*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# API keys (never commit)
+Secrets/
