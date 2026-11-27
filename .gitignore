@@ -106,3 +106,5 @@ desktop.ini
 
 # API keys (never commit)
 Secrets/
+
+_source/

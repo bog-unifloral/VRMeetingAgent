@@ -1,0 +1,51 @@
+# Scripted meeting for the VR meeting agent demo.
+# Edit this file, then run  VR Meeting > Generate Colleague Lines  in Unity.
+# Only changed lines are sent to Kokoro again.
+#
+# Format
+#   VOICE A am_michael     Kokoro voice for a speaker
+#   NAME A Sam             name shown in the Console
+#   A: text                a spoken line (speaker A or B)
+#   PAUSE 17 open-floor    silence before the NEXT line, in seconds, with an optional label
+#
+# Without a PAUSE, the next line starts 0.5 s after the previous one ends.
+# Labels mark the moments the timing rules are tested on:
+#   open-floor   a long silence (over 15 s) after a question nobody answers. Rule A and rule B can both speak.
+#   late-start   a short silence that ends with a colleague starting late. Rule B bids, then must back off.
+
+VOICE A am_michael
+VOICE B bf_emma
+NAME A Sam
+NAME B Ellie
+
+A: Okay, I think we can start. The main thing today is the pilot study in the spring, and I would like us to leave with a date.
+B: Sounds good. I checked the room calendar this morning, and the lab is free most afternoons in the second week of February.
+PAUSE 0.8
+A: That works for me. How many people did we say for the pilot? Was it eight or ten?
+B: I think we said ten, because one or two usually do not show up.
+A: Right. And each session is about forty five minutes, with the headset part in the middle.
+PAUSE 1.0
+B: Forty five is tight if we also do the interview at the end. I would rather book a full hour.
+PAUSE 0.4
+A: Fair enough. Let us book an hour, then.
+PAUSE 1.2
+B: The other thing is the consent form. The review board sent it back with two comments, and I have not read them properly yet.
+A: Do you remember what the comments were about?
+PAUSE 1.0
+B: Something about how long we keep the recordings. I am not sure about the second one.
+PAUSE 17 open-floor
+A: Okay, we can come back to that. I will forward the email to both of you after this.
+B: Thanks. For recruiting, I was going to post on the student board and ask the intro class.
+PAUSE 0.8
+A: The intro class is good, but they all know each other, so they might talk about the task before their session.
+B: That is true. Maybe we use the board first and keep the class as a backup.
+A: Yes, let us do that.
+PAUSE 4.5 late-start
+A: Oh, one more thing. Who is cleaning the headsets between sessions?
+B: I can do it. I will buy more wipes this week.
+PAUSE 0.8
+A: Great. So, to sum up, the second week of February, ten people, one hour each.
+B: And the board comments are still open.
+PAUSE 17 open-floor
+A: I think that is everything. Same time next week?
+B: Same time. Thanks, everyone.

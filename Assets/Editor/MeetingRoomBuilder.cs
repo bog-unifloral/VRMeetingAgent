@@ -7,6 +7,7 @@
 //   - an invisible Agent above the table with its own 3D AudioSource (the non-embodied voice)
 //   - an AudioTest object that plays a tone from each speaker in turn, to check spatial audio (off by default)
 //   - a VoicePipeline object: hold A (or Space), talk, and the Agent answers out loud
+//   - a Meeting object: the scripted colleagues; press B (or Enter) to start the meeting
 
 using System.Collections.Generic;
 using UnityEditor;
@@ -113,6 +114,10 @@ public static class MeetingRoomBuilder
         var test = new GameObject("AudioTest").AddComponent<SpatialAudioTest>();
         test.speakers = new[] { headA, headB, agentSource };
         test.runOnStart = false; // tick "Run On Start" on AudioTest to hear the tones again
+
+        // Scripted colleagues: lines from Assets/MeetingScript/MeetingScript.asset
+        // (made by VR Meeting > Generate Colleague Lines). Press B or Enter in Play mode to start.
+        MeetingScriptTools.AddPlayer(headA, headB, agentVoice);
 
         EnsureFolder("Assets/Scenes");
         EditorSceneManager.SaveScene(scene, ScenePath);
