@@ -14,6 +14,7 @@
 //   KIT-SAYS x     Kit speaks its line x now (it was asked by name), after its cue.
 //   BARGE s A:     starts s seconds after Kit starts speaking and cuts Kit off (Kit yields).
 //   PAUSE s label  a labelled silence: the blindspot and stall moments where Kit can bid.
+//   BOARD Col: Card | note   a change on the Kanban board (KanbanBoard), at once, no audio.
 //
 // Kit (mode and go-ahead come from MeetingConfig; the operator panel can change them before a run):
 //   Auto        At a labelled pause, Kit bids (its chime) after silenceBeforeBid seconds of silence from
@@ -46,6 +47,8 @@ public class ColleaguePlayer : MonoBehaviour
     public MicMonitor mic;
     [Tooltip("Kit mode, go-ahead policy and Kit timings.")]
     public MeetingConfig config;
+    [Tooltip("Optional. The Kanban board on the wall screen; BOARD rows change it.")]
+    public KanbanBoard board;
 
     public bool playOnStart = false;
     public float startDelay = 2f;
@@ -243,6 +246,7 @@ public class ColleaguePlayer : MonoBehaviour
             Debug.Log("[Meeting] Waiting for the named lines (" + names.Status + ")...");
             while (names.Preparing) yield return null;
         }
+        if (board != null) board.ResetBoard();
         startTime = Time.time + startDelay;
         log.Open(names.DisplayName, Mode, Policy);
         Debug.Log("[Meeting] Participant: " + names.DisplayName + ". Kit: " + Mode + ", go-ahead: " + Policy +
@@ -263,6 +267,13 @@ public class ColleaguePlayer : MonoBehaviour
 
             switch (line.kind)
             {
+                case "board":
+                    if (ConditionMet(line) && board != null)
+                    {
+                        board.Apply(line.column, line.text, line.note);
+                        log.Write("board", "", line.column + ": " + line.text + (line.note != null ? " | " + line.note : ""));
+                    }
+                    continue;
                 case "alex":  yield return AlexSlot(line, false); continue;
                 case "alex?": yield return AlexSlot(line, true); continue;
                 case "kit":   if (Mode != KitMode.Off) yield return KitSays(line.label); continue;

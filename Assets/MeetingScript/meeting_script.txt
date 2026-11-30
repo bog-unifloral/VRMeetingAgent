@@ -24,6 +24,12 @@
 #   ACK long A: text          used instead after a long Alex turn (6 s or more): parks the point, steers back
 #   GOAHEAD B: text           what a colleague says to give Kit the floor after its chime
 #   KIT label: text           Kit's prepared line for a label
+#
+# The Kanban board on the wall screen
+#   COLUMNS a | b | c         the columns, left to right
+#   CARD Column: Title        a card on the board at the start
+#   BOARD Column: Title | note   during the meeting: add the card, or move it (same title); | note is optional
+#   BOARD rows take no time. Put them right after the line that decides the change.
 
 VOICE A am_michael
 VOICE B bf_emma
@@ -53,27 +59,41 @@ KIT blindspot: Test names and values in a push notification show on a locked pho
 KIT stall: That is the System Usability Scale, S U S, and the average score is sixty-eight.
 KIT invoked: Most EHRs expose appointments through a FHIR API, with the Appointment resource, and for a student project you can use a vendor sandbox with test patients.
 
+COLUMNS To decide | Weeks 1-2 | Week 3 | Week 4
+CARD To decide: Login
+CARD To decide: Appointment view
+CARD To decide: Secure messaging
+CARD Week 4: Usability test | ten-question survey
+
 SCENE 1 Scope for weeks one and two
 A: Hey {NAME}, glad you could make it.
 B: Hi {NAME}! We were just getting started.
 ALEX? 2
 A: Okay, the board is up. I think weeks one and two are login, the appointment view, and secure messaging.
+BOARD Weeks 1-2: Login
+BOARD Weeks 1-2: Appointment view
 B: Messaging that early worries me. The nurses we interviewed said the inbox is the part they hate most, so I think we need more research first.
 ALEX 3 A: {NAME}, what do you think?
 A~: So, a basic version of messaging. I can have the backend for it in a week.
+BOARD Weeks 1-2: Secure messaging | basic version first
 B: Fine, but then I want the usability test in week three, not week four.
+BOARD Week 3: Usability test | ten-question survey
 A: Deal. So weeks one and two have three big features.
 ALEX? 2
 
 SCENE 2 Lab result alerts
 PAUSE 1.5
 B: Patients told us they check the portal five times a day for lab results. A push notification would save them that.
+BOARD To decide: Lab result alerts | push notification
 A: Easy. The notification can say the test name and the value, like A one C, seven point two.
+BOARD To decide: Lab result alerts | push shows the test name and value
 ALEX 3 B: Any thoughts, {NAME}?
 B~: It fits the low-effort goal. Let's put it in week three.
 PAUSE 4 blindspot
 IF-KIT A: Right, lock screens. Okay, a generic alert, then.
 IF-NO-KIT A: Okay, week three it is.
+IF-KIT BOARD Week 3: Lab result alerts | generic alert, details behind the login
+IF-NO-KIT BOARD Week 3: Lab result alerts | push shows the test name and value
 ALEX? 2
 
 SCENE 3 Usability pass mark
@@ -84,6 +104,8 @@ ALEX 3 A: {NAME}, do you remember what it's called?
 PAUSE 4 stall
 IF-KIT A: Yes, S U S. So we pass at sixty-eight or above.
 IF-NO-KIT B: Oh, it's the System Usability Scale. I'll look up the average later.
+IF-KIT BOARD Week 3: Usability test | SUS, pass at 68 or above
+IF-NO-KIT BOARD Week 3: Usability test | System Usability Scale, pass mark not known yet
 B: I'd aim higher than the average though, since the nurses are a harder crowd.
 ALEX? 2
 
@@ -101,4 +123,6 @@ NO-KIT B: Whatever we use, let's test with fake patients, so we never touch real
 ALEX 4
 WITH-KIT A~: I'll set up the sandbox in week one.
 NO-KIT A~: I'll find out how the data gets in by week one.
+WITH-KIT BOARD Weeks 1-2: Appointment data | FHIR API, vendor sandbox with test patients
+NO-KIT BOARD Weeks 1-2: Appointment data | source not known yet, Jordan to find out
 B: Good. Same time next week? Thanks, {NAME}.

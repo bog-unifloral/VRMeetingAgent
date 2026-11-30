@@ -16,6 +16,8 @@
 //   A: text | A~: text (bridge) | IF-KIT A: text | IF-NO-KIT A: text | BARGE 2.5 A: text
 //   ALEX [wait] [A: prompt] | ALEX? [wait] | KIT-SAYS label | WITH-KIT <row> | NO-KIT <row>
 //   ACK A: text | ACK long A: text | GOAHEAD B: text | KIT label: text
+//   COLUMNS a | b | c | CARD Column: Title | BOARD Column: Title | note   (the Kanban board)
+//   Prefixes, in any order: WITH-KIT, NO-KIT, IF-KIT, IF-NO-KIT
 //   {NAME} in any text: generated as "Alex"; ParticipantName re-voices it with the real name in Play.
 
 using System;
@@ -74,6 +76,8 @@ public static class MeetingScriptTools
         public List<MeetingScript.Line> acks = new List<MeetingScript.Line>();
         public List<MeetingScript.Line> goAheads = new List<MeetingScript.Line>();
         public List<MeetingScript.Line> kit = new List<MeetingScript.Line>();
+        public List<string> columns = new List<string>();
+        public List<MeetingScript.Line> cards = new List<MeetingScript.Line>();
         public Dictionary<string, string> voices = new Dictionary<string, string>();
         public Dictionary<string, string> names = new Dictionary<string, string>();
     }
@@ -157,6 +161,8 @@ public static class MeetingScriptTools
         asset.acks = p.acks;
         asset.goAheads = p.goAheads;
         asset.kitLines = p.kit;
+        asset.boardColumns = p.columns;
+        asset.boardCards = p.cards;
         EditorUtility.SetDirty(asset);
         AssetDatabase.SaveAssets();
 
@@ -184,16 +190,19 @@ public static class MeetingScriptTools
             string row = rows[n].Trim();
             if (row.Length == 0 || row.StartsWith("#")) continue;
             string where = "Line " + (n + 1) + ": ";
-            // WITH-KIT / NO-KIT in front of a row: the row only runs with Kit (Auto, WizardOfOz) / without Kit (Off).
-            string modeCond = "";
+            // Prefixes in front of a row, in any order:
+            //   WITH-KIT / NO-KIT    the row only runs with Kit (Auto, WizardOfOz) / without Kit (Off)
+            //   IF-KIT / IF-NO-KIT   the row only runs if Kit did / did not just speak
+            string modeCond = "", kitCond = "";
+            while (true)
             {
                 var first = row.Split(new[] { ' ', '\t' }, 2);
                 string w0 = first[0].ToUpperInvariant();
-                if ((w0 == "WITH-KIT" || w0 == "NO-KIT") && first.Length > 1)
-                {
-                    modeCond = w0 == "WITH-KIT" ? "on" : "off";
-                    row = first[1].Trim();
-                }
+                if (first.Length < 2) break;
+                if (w0 == "WITH-KIT" || w0 == "NO-KIT") modeCond = w0 == "WITH-KIT" ? "on" : "off";
+                else if (w0 == "IF-KIT" || w0 == "IF-NO-KIT") kitCond = w0 == "IF-KIT" ? "kit" : "nokit";
+                else break;
+                row = first[1].Trim();
             }
             var parts = row.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
             string word = parts[0].ToUpperInvariant();
@@ -201,6 +210,7 @@ public static class MeetingScriptTools
             MeetingScript.Line Add(MeetingScript.Line l)
             {
                 l.kitMode = modeCond;
+                if (kitCond.Length > 0) l.condition = kitCond;
                 l.gapBefore = pendingGap ?? (p.lines.Count == 0 ? 0f : DefaultGap);
                 l.pauseLabel = pendingLabel;
                 l.scene = pendingScene;
@@ -261,11 +271,23 @@ public static class MeetingScriptTools
                     Add(l);
                     continue;
                 }
-                case "IF-KIT":
-                case "IF-NO-KIT":
+                case "COLUMNS":
+                    p.columns = row.Substring(7).Split('|').Select(c => c.Trim()).Where(c => c.Length > 0).ToList();
+                    continue;
+                case "CARD":
+                case "BOARD":
                 {
-                    if (!SplitSpeaker(row.Substring(word.Length).Trim(), out string sp, out string said)) { error = where + word + " needs \"A: text\"."; return false; }
-                    Add(new MeetingScript.Line { kind = "line", speaker = sp, text = said, condition = word == "IF-KIT" ? "kit" : "nokit" });
+                    string rest = row.Substring(word.Length).Trim();
+                    int colon = rest.IndexOf(':');
+                    if (colon <= 0) { error = where + word + " needs \"Column: Card title\" (and optionally \"| note\")."; return false; }
+                    string column = rest.Substring(0, colon).Trim(), card = rest.Substring(colon + 1).Trim();
+                    string note = null;
+                    int bar = card.IndexOf('|');
+                    if (bar >= 0) { note = card.Substring(bar + 1).Trim(); card = card.Substring(0, bar).Trim(); }
+                    if (card.Length == 0) { error = where + word + " has no card title."; return false; }
+                    var l = new MeetingScript.Line { kind = "board", column = column, text = card, note = note, kitMode = modeCond, condition = kitCond };
+                    // Board rows take no time and do not use up a pending PAUSE or SCENE.
+                    (word == "CARD" ? p.cards : p.lines).Add(l);
                     continue;
                 }
                 case "BARGE":
@@ -291,6 +313,8 @@ public static class MeetingScriptTools
         if (p.lines.Count == 0) { error = "The script has no lines."; return false; }
         foreach (var l in p.lines)
             if (l.kind == "kit" && !p.kit.Any(k => k.label == l.label)) { error = "KIT-SAYS " + l.label + " has no matching KIT " + l.label + ": line."; return false; }
+        foreach (var l in p.lines.Concat(p.cards))
+            if (l.kind == "board" && !p.columns.Contains(l.column)) { error = "Board row for \"" + l.text + "\": no column \"" + l.column + "\" in COLUMNS."; return false; }
         return true;
     }
 

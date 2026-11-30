@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MeetingScript
   m_EditorClassIdentifier: Assembly-CSharp::MeetingScript
   source: {fileID: 4900000, guid: 9494a1eb875bb1b49906ab9b0ec9603d, type: 3}
-  sourceHash: 08ccfd82f4c30c79
+  sourceHash: 0d568164a5f80389
   nameA: Jordan
   nameB: Maya
   voiceA: am_michael
@@ -36,6 +36,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
@@ -53,6 +55,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: alex?
     speaker: 
@@ -70,6 +74,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
@@ -87,13 +93,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
-  - kind: line
-    speaker: B
-    gapBefore: 0.5
+  - kind: board
+    speaker: 
+    gapBefore: 0
     pauseLabel: 
-    text: Messaging that early worries me. The nurses we interviewed said the inbox is the part they hate most, so I think we need more research first.
-    clip: {fileID: 8300000, guid: 2b3d64f59edd9f74dbffe478e1da4b80, type: 3}
+    text: Login
+    clip: {fileID: 0}
     scene: 
     condition: 
     kitMode: 
@@ -104,6 +112,46 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: Weeks 1-2
+    note: 
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Appointment view
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: Weeks 1-2
+    note: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Messaging that early worries me. The nurses we interviewed said the inbox is the part they hate most, so I think we need more research first.
+    clip: {fileID: 8300000, guid: b364afd48ccd29147a232b81beb5ec98, type: 3}
+    scene: 
+    condition: 
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: alex
     speaker: 
@@ -119,15 +167,17 @@ MonoBehaviour:
     wait: 3
     promptSpeaker: A
     promptText: '{NAME}, what do you think?'
-    promptClip: {fileID: 8300000, guid: 20faf01990af535438bc1abf6ee9f452, type: 3}
+    promptClip: {fileID: 8300000, guid: 7e8e7261d3b737e4897333b4f2178038, type: 3}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
     text: So, a basic version of messaging. I can have the backend for it in a week.
-    clip: {fileID: 8300000, guid: db8289014ba28bf4cb8dc8a56768e81b, type: 3}
+    clip: {fileID: 8300000, guid: c34bef387a66fa247a28cab79ce3a9e9, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -138,13 +188,34 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Secure messaging
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: Weeks 1-2
+    note: basic version first
     longTurn: 0
   - kind: line
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
     text: Fine, but then I want the usability test in week three, not week four.
-    clip: {fileID: 8300000, guid: d28a1cd642da803488b0dad137891cf0, type: 3}
+    clip: {fileID: 8300000, guid: 512071fc9d08a554894b60a9b2f74d37, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -155,13 +226,34 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Usability test
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: Week 3
+    note: ten-question survey
     longTurn: 0
   - kind: line
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
     text: Deal. So weeks one and two have three big features.
-    clip: {fileID: 8300000, guid: bfd5c4efe2c8b9b4e80bf781e1ce0874, type: 3}
+    clip: {fileID: 8300000, guid: a38f3c504f3eeb742a5708e8aa4d47ec, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -172,6 +264,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: alex?
     speaker: 
@@ -189,13 +283,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
     gapBefore: 1.5
     pauseLabel: 
     text: Patients told us they check the portal five times a day for lab results. A push notification would save them that.
-    clip: {fileID: 8300000, guid: 67ad42e8ae911ed4aa41a8e43edafb71, type: 3}
+    clip: {fileID: 8300000, guid: efbb60ffcc412af49815a23d916da2b9, type: 3}
     scene: 2 Lab result alerts
     condition: 
     kitMode: 
@@ -206,13 +302,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
-  - kind: line
-    speaker: A
-    gapBefore: 0.5
+  - kind: board
+    speaker: 
+    gapBefore: 0
     pauseLabel: 
-    text: Easy. The notification can say the test name and the value, like A one C, seven point two.
-    clip: {fileID: 8300000, guid: ed5494835e98e1240a9d1e6625271701, type: 3}
+    text: Lab result alerts
+    clip: {fileID: 0}
     scene: 
     condition: 
     kitMode: 
@@ -223,6 +321,46 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: To decide
+    note: push notification
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Easy. The notification can say the test name and the value, like A one C, seven point two.
+    clip: {fileID: 8300000, guid: 235a785e6e8e2a84dbc1375fd8a8a65c, type: 3}
+    scene: 
+    condition: 
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: 
+    note: 
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Lab result alerts
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: To decide
+    note: push shows the test name and value
     longTurn: 0
   - kind: alex
     speaker: 
@@ -238,15 +376,17 @@ MonoBehaviour:
     wait: 3
     promptSpeaker: B
     promptText: Any thoughts, {NAME}?
-    promptClip: {fileID: 8300000, guid: 121ba54c048264d4b8a09f2b6bcb6e6f, type: 3}
+    promptClip: {fileID: 8300000, guid: 6e26ae6e155ae104ea1884007c6a2b89, type: 3}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
     text: It fits the low-effort goal. Let's put it in week three.
-    clip: {fileID: 8300000, guid: 990a0da9edcd781419f59b72f9f08ae6, type: 3}
+    clip: {fileID: 8300000, guid: 6733de0dd2cce254695234a0c890739c, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -257,13 +397,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
     gapBefore: 4
     pauseLabel: blindspot
     text: Right, lock screens. Okay, a generic alert, then.
-    clip: {fileID: 8300000, guid: c4df9f144ba2ffb4785f430fa30c70de, type: 3}
+    clip: {fileID: 8300000, guid: 9e0adf006c26c6145bc81a387be3de74, type: 3}
     scene: 
     condition: kit
     kitMode: 
@@ -274,13 +416,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
     text: Okay, week three it is.
-    clip: {fileID: 8300000, guid: 9fce5da3c497444428c481b3c9bfd55a, type: 3}
+    clip: {fileID: 8300000, guid: a2446bc0e55355d4b9a741d18edad8aa, type: 3}
     scene: 
     condition: nokit
     kitMode: 
@@ -291,6 +435,46 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Lab result alerts
+    clip: {fileID: 0}
+    scene: 
+    condition: kit
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: Week 3
+    note: generic alert, details behind the login
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Lab result alerts
+    clip: {fileID: 0}
+    scene: 
+    condition: nokit
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: Week 3
+    note: push shows the test name and value
     longTurn: 0
   - kind: alex?
     speaker: 
@@ -308,13 +492,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
     gapBefore: 1.5
     pauseLabel: 
     text: For the usability test, we should use that standard ten-question survey. The one with the score out of a hundred.
-    clip: {fileID: 8300000, guid: 033268c0ea3d2e34e86f41f2221ca7ee, type: 3}
+    clip: {fileID: 8300000, guid: 03998f8cf65202749ab4dc9ce86cf230, type: 3}
     scene: 3 Usability pass mark
     condition: 
     kitMode: 
@@ -325,13 +511,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
     text: Yeah, the... the S-something. And there's an average we have to beat.
-    clip: {fileID: 8300000, guid: 8c2ddd75fd602dc4596e6b11b32f5494, type: 3}
+    clip: {fileID: 8300000, guid: 7694c450a65721d4baafc24aa02fe67e, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -342,6 +530,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: alex
     speaker: 
@@ -357,15 +547,17 @@ MonoBehaviour:
     wait: 3
     promptSpeaker: A
     promptText: '{NAME}, do you remember what it''s called?'
-    promptClip: {fileID: 8300000, guid: 863b3c4d006c309428701b0190b02b1f, type: 3}
+    promptClip: {fileID: 8300000, guid: bab4a7cf9fcf4694ebbbb68697a90a23, type: 3}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
     gapBefore: 4
     pauseLabel: stall
     text: Yes, S U S. So we pass at sixty-eight or above.
-    clip: {fileID: 8300000, guid: 08952f561f1dac04a8c52ee4a72d2669, type: 3}
+    clip: {fileID: 8300000, guid: 80ac279b56e3b0f42a8d848e8558a133, type: 3}
     scene: 
     condition: kit
     kitMode: 
@@ -376,13 +568,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
     text: Oh, it's the System Usability Scale. I'll look up the average later.
-    clip: {fileID: 8300000, guid: 22f2a9e6d04d57e4092819c09c57892c, type: 3}
+    clip: {fileID: 8300000, guid: d2004e2ee830b394dba89e546436bf9b, type: 3}
     scene: 
     condition: nokit
     kitMode: 
@@ -393,13 +587,53 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Usability test
+    clip: {fileID: 0}
+    scene: 
+    condition: kit
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: Week 3
+    note: SUS, pass at 68 or above
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Usability test
+    clip: {fileID: 0}
+    scene: 
+    condition: nokit
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: Week 3
+    note: System Usability Scale, pass mark not known yet
     longTurn: 0
   - kind: line
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
     text: I'd aim higher than the average though, since the nurses are a harder crowd.
-    clip: {fileID: 8300000, guid: 0803a0b20f1be6c4b86c348470369d28, type: 3}
+    clip: {fileID: 8300000, guid: d1ad45be9f20baf4480e791ec22b36a0, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -410,6 +644,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: alex?
     speaker: 
@@ -427,13 +663,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
     gapBefore: 1.5
     pauseLabel: 
     text: For the appointment view, I still need to know where the data comes from.
-    clip: {fileID: 8300000, guid: 1f1159cb9fd5d9f40bffbe6b83a9d6c0, type: 3}
+    clip: {fileID: 8300000, guid: 526bb6fe94a908e4691401ebf07710ba, type: 3}
     scene: 4 Where the data comes from
     condition: 
     kitMode: 
@@ -444,13 +682,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
     text: Kit, how do portals usually pull appointments out of the EHR?
-    clip: {fileID: 8300000, guid: e20a178c2f9c7464b8e71fff593c0469, type: 3}
+    clip: {fileID: 8300000, guid: 347950b88885a2743b37aa45af1736d2, type: 3}
     scene: 
     condition: 
     kitMode: on
@@ -461,6 +701,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: kit
     speaker: 
@@ -478,13 +720,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: invoked
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
     text: Oh, FHIR, right! The Epic sandbox has test patients for that.
-    clip: {fileID: 8300000, guid: b8be5f91ea515d840a4c29cb7d15a2cc, type: 3}
+    clip: {fileID: 8300000, guid: 6cc7df02fee676f4586ffeead8710c09, type: 3}
     scene: 
     condition: 
     kitMode: on
@@ -495,13 +739,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
     text: Then let's use the sandbox, so we never touch real patient data. {NAME}, does that work for you?
-    clip: {fileID: 8300000, guid: ab1599a178fc3be468aa763084e2fd7b, type: 3}
+    clip: {fileID: 8300000, guid: 2f48ecfc07b0b1b4bacebc88a0bfab0a, type: 3}
     scene: 
     condition: 
     kitMode: on
@@ -512,13 +758,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
     text: Does anyone know how portals usually pull appointments out of the EHR?
-    clip: {fileID: 8300000, guid: e2735f8a357e28843a25670a9a9f6b81, type: 3}
+    clip: {fileID: 8300000, guid: 20c928fe12366034098947c6b0ddb73b, type: 3}
     scene: 
     condition: 
     kitMode: off
@@ -529,6 +777,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: alex?
     speaker: 
@@ -546,13 +796,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
     text: I think there's some kind of standard for it. I'll look it up after this.
-    clip: {fileID: 8300000, guid: 240944ea5c7196f499573158f49013ad, type: 3}
+    clip: {fileID: 8300000, guid: 7ddd95dc5369067489a45c850a94acb6, type: 3}
     scene: 
     condition: 
     kitMode: off
@@ -563,13 +815,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
     text: Whatever we use, let's test with fake patients, so we never touch real patient data. {NAME}, does that work for you?
-    clip: {fileID: 8300000, guid: d5fa6ba8c0ad3fc4d8b6c7ddd72162ab, type: 3}
+    clip: {fileID: 8300000, guid: da9ed7c61086ba34db9bc36f5c2229c9, type: 3}
     scene: 
     condition: 
     kitMode: off
@@ -580,6 +834,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: alex
     speaker: 
@@ -597,13 +853,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
     text: I'll set up the sandbox in week one.
-    clip: {fileID: 8300000, guid: 9341944d08883c341b79e58d38bdd7bf, type: 3}
+    clip: {fileID: 8300000, guid: e8ccc76336a509a48afa50011b38db6c, type: 3}
     scene: 
     condition: 
     kitMode: on
@@ -614,13 +872,15 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
     text: I'll find out how the data gets in by week one.
-    clip: {fileID: 8300000, guid: 9e561307efe681b438a6afc9fea38e46, type: 3}
+    clip: {fileID: 8300000, guid: 7c24ccdb67d68b3488d505c1966cecce, type: 3}
     scene: 
     condition: 
     kitMode: off
@@ -631,13 +891,53 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Appointment data
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    kitMode: on
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: Weeks 1-2
+    note: FHIR API, vendor sandbox with test patients
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Appointment data
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    kitMode: off
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: Weeks 1-2
+    note: source not known yet, Jordan to find out
     longTurn: 0
   - kind: line
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
     text: Good. Same time next week? Thanks, {NAME}.
-    clip: {fileID: 8300000, guid: 4881af845cecb254496e41cdc23446e4, type: 3}
+    clip: {fileID: 8300000, guid: c4ca46a6ec49774468c91001c102b078, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -648,6 +948,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   acks:
   - kind: line
@@ -666,6 +968,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
@@ -683,6 +987,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
@@ -700,6 +1006,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
@@ -717,6 +1025,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
@@ -734,6 +1044,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
@@ -751,6 +1063,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
@@ -768,6 +1082,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: B
@@ -785,6 +1101,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
@@ -802,6 +1120,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 1
   - kind: line
     speaker: A
@@ -819,6 +1139,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 1
   - kind: line
     speaker: A
@@ -836,6 +1158,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 1
   - kind: line
     speaker: B
@@ -853,6 +1177,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 1
   - kind: line
     speaker: B
@@ -870,6 +1196,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 1
   - kind: line
     speaker: B
@@ -887,6 +1215,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 1
   goAheads:
   - kind: line
@@ -905,6 +1235,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   - kind: line
     speaker: A
@@ -922,6 +1254,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: 
+    column: 
+    note: 
     longTurn: 0
   kitLines:
   - kind: kit
@@ -940,6 +1274,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: blindspot
+    column: 
+    note: 
     longTurn: 0
   - kind: kit
     speaker: KIT
@@ -957,6 +1293,8 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: stall
+    column: 
+    note: 
     longTurn: 0
   - kind: kit
     speaker: KIT
@@ -974,4 +1312,88 @@ MonoBehaviour:
     promptText: 
     promptClip: {fileID: 0}
     label: invoked
+    column: 
+    note: 
+    longTurn: 0
+  boardColumns:
+  - To decide
+  - Weeks 1-2
+  - Week 3
+  - Week 4
+  boardCards:
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Login
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: To decide
+    note: 
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Appointment view
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: To decide
+    note: 
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Secure messaging
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: To decide
+    note: 
+    longTurn: 0
+  - kind: board
+    speaker: 
+    gapBefore: 0
+    pauseLabel: 
+    text: Usability test
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    kitMode: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    column: Week 4
+    note: ten-question survey
     longTurn: 0

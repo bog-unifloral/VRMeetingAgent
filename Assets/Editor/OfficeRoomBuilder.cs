@@ -213,6 +213,12 @@ public static class OfficeRoomBuilder
         player.bidToGoAhead = cfg.bidToGoAhead;
         player.gapAfterAgent = cfg.gapAfterAgent;
         player.config = cfg;   // Kit mode, go-ahead and timings are read from here at the start of each run
+
+        // Kanban board on the wall screen (filled from meeting_script.txt at the start of Play)
+        var kanban = new GameObject("Kanban Board").AddComponent<KanbanBoard>();
+        kanban.script = player.script;
+        PlaceBoard(kanban, screen, tableCentre, seats[0].position, roomBounds);
+        player.board = kanban;
         if (player.script == null) Debug.LogWarning("[OfficeBuilder] No meeting lines yet; they are added when they are generated.");
 
         Wire(maya, "B", player, agentVoice, jordan.head, agentGo.transform);
@@ -460,6 +466,71 @@ public static class OfficeRoomBuilder
         var side = Vector3.Cross(Vector3.up, toTable).normalized;
         float halfWidth = Mathf.Abs(Vector3.Dot(b.extents, new Vector3(Mathf.Abs(side.x), Mathf.Abs(side.y), Mathf.Abs(side.z))));
         return b.center + toTable * 0.2f + side * (halfWidth + 0.15f);
+    }
+
+    // The board goes where the participant (Seat_1) looks: on the wall screen if the screen is in front
+    // of them, otherwise on the far wall straight ahead (at most 2 m past the table), above the colleagues' heads.
+    static void PlaceBoard(KanbanBoard board, Transform screen, Vector3 tableCentre, Vector3 viewer, Bounds room)
+    {
+        Vector3 fwd = Vector3.ProjectOnPlane(tableCentre - viewer, Vector3.up).normalized;
+        if (screen != null)
+        {
+            var r = screen.GetComponentInChildren<Renderer>();
+            var b = r != null ? r.bounds : new Bounds(screen.position, new Vector3(1.6f, 0.9f, 0.05f));
+            float angle = Vector3.Angle(fwd, Vector3.ProjectOnPlane(b.center - viewer, Vector3.up));
+            if (angle <= 50f)
+            {
+                bool xThin = b.size.x < b.size.z;
+                Vector3 n = xThin ? new Vector3(Mathf.Sign(tableCentre.x - b.center.x), 0f, 0f)
+                                  : new Vector3(0f, 0f, Mathf.Sign(tableCentre.z - b.center.z));
+                float thinHalf = xThin ? b.extents.x : b.extents.z;
+                board.width = (xThin ? b.size.z : b.size.x) * 0.96f;
+                board.height = b.size.y * 0.94f;
+                board.transform.SetPositionAndRotation(b.center + n * (thinHalf + 0.01f), Quaternion.LookRotation(-n, Vector3.up));
+                Debug.Log("[OfficeBuilder] Kanban board on the wall screen (" + angle.ToString("0") + " degrees from the participant's view).");
+                return;
+            }
+            Debug.Log("[OfficeBuilder] The wall screen is " + angle.ToString("0") + " degrees to the side of the participant's view, so the Kanban board goes on the far wall.");
+        }
+        // Distance from the table centre to the room edge, straight ahead (at most 1.4 m: closer is easier
+        // to read and stays clear of the partition walls).
+        float t = 1.4f;
+        if (Mathf.Abs(fwd.x) > 1e-4f) t = Mathf.Min(t, ((fwd.x > 0 ? room.max.x : room.min.x) - tableCentre.x) / fwd.x);
+        if (Mathf.Abs(fwd.z) > 1e-4f) t = Mathf.Min(t, ((fwd.z > 0 ? room.max.z : room.min.z) - tableCentre.z) / fwd.z);
+        t = Mathf.Max(t - 0.05f, 0.8f);
+        board.width = 1.4f;
+        board.height = 0.9f;
+        var pos = tableCentre + fwd * t;
+        pos.y = 1.7f;
+        board.transform.SetPositionAndRotation(pos, Quaternion.LookRotation(fwd, Vector3.up));
+        AddBoardStand(board.transform, board.width, board.height);
+        Debug.Log("[OfficeBuilder] Kanban board " + t.ToString("0.0") + " m past the table centre, straight ahead of the participant.");
+    }
+
+    // A simple mobile display stand: a back panel, two posts to the floor and two feet.
+    static void AddBoardStand(Transform board, float width, float height)
+    {
+        var mat = AssetDatabase.LoadAssetAtPath<Material>("Assets/MeetingRoom/Generated/Materials/BlackMetal.mat");
+        var stand = new GameObject("Stand").transform;
+        stand.SetParent(board, false);
+        float bottom = board.position.y - height * 0.5f;
+        void Part(string name, Vector3 localPos, Vector3 size)
+        {
+            var p = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            p.name = name;
+            Object.DestroyImmediate(p.GetComponent<Collider>());
+            p.transform.SetParent(stand, false);
+            p.transform.localPosition = localPos;
+            p.transform.localScale = size;
+            if (mat != null) p.GetComponent<Renderer>().sharedMaterial = mat;
+        }
+        // The board faces -Z of its own space towards the participant, so the stand sits at +Z (behind it).
+        Part("Frame", new Vector3(0f, 0f, 0.02f), new Vector3(width + 0.04f, height + 0.04f, 0.03f));
+        foreach (float x in new[] { -0.3f * width, 0.3f * width })
+        {
+            Part("Post", new Vector3(x, -height * 0.5f - bottom * 0.5f, 0.05f), new Vector3(0.05f, bottom, 0.05f));
+            Part("Foot", new Vector3(x, -height * 0.5f - bottom + 0.02f, 0.05f), new Vector3(0.07f, 0.04f, 0.55f));
+        }
     }
 
     static void BuildOrb(GameObject agentGo, AgentVoice agentVoice, float size, Vector3 offset)

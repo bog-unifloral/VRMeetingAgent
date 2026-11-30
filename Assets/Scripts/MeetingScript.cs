@@ -11,7 +11,7 @@ public class MeetingScript : ScriptableObject
     [Serializable]
     public class Line
     {
-        [Tooltip("line, alex, alex? (optional Alex slot) or kit (Kit speaks now)")]
+        [Tooltip("line, alex, alex? (optional Alex slot), kit (Kit speaks now) or board (a Kanban change)")]
         public string kind = "line";
         public string speaker;        // "A" or "B" for colleague lines
         public float gapBefore;       // seconds of silence before this line
@@ -32,6 +32,8 @@ public class MeetingScript : ScriptableObject
         public AudioClip promptClip;
 
         public string label;          // for Kit lines: blindspot, stall, invoked
+        public string column;         // board rows and cards: the column
+        public string note;           // board rows and cards: the card's note (null: keep the note)
         public bool longTurn;         // for acknowledgments: used after a long Alex turn ("Let's park that.")
     }
 
@@ -47,6 +49,8 @@ public class MeetingScript : ScriptableObject
     public List<Line> acks = new List<Line>();       // short acknowledgments per speaker, for bridges
     public List<Line> goAheads = new List<Line>();   // "Go ahead, Kit." per speaker
     public List<Line> kitLines = new List<Line>();   // Kit's prepared lines by label
+    public List<string> boardColumns = new List<string>();   // Kanban columns, left to right
+    public List<Line> boardCards = new List<Line>();         // cards on the board at the start
 
     public string NameOf(string speaker) => speaker == "A" ? nameA : speaker == "B" ? nameB : speaker;
 
