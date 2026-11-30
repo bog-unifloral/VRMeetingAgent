@@ -7,7 +7,7 @@
 //   Renderpeople characters (rp_*.fbx): Humanoid rig. The _u3d / _ue4 files are left alone.
 //   Textures:                           Max Size 2048; "_norm" textures imported as normal maps.
 //
-// Files that Unity has already imported: run  VR Meeting > Apply Import Settings to Build Assets.
+// Files that Unity had already imported are updated by VR Meeting > Sync Now.
 
 using System.IO;
 using UnityEditor;
@@ -86,8 +86,7 @@ public class BuildAssetImportSettings : AssetPostprocessor
     }
 
     // Re-imports every model and texture in the folder that has not had the settings yet.
-    [MenuItem("VR Meeting/Apply Import Settings to Build Assets")]
-    static void ApplyToExisting()
+    public static void ApplyToExisting()
     {
         var guids = AssetDatabase.FindAssets("t:Model t:Texture2D", new[] { Folder.TrimEnd('/') });
         int count = 0;

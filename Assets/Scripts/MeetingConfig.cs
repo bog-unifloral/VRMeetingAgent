@@ -44,12 +44,4 @@ public class MeetingConfig : ScriptableObject
     public float replyGap = 0.6f;
     public float bidToGoAhead = 0.6f;
     public float gapAfterAgent = 0.8f;
-
-    [Header("Editor")]
-    [Tooltip("Rebuild the meeting scene automatically when the builder, this config or a model changes.")]
-    public bool autoBuild = true;
-    [Tooltip("Generate the meeting voices automatically when meeting_script.txt changes (needs Speaches running).")]
-    public bool autoGenerateLines = true;
-    [Tooltip("Pressing Play always starts OfficeMeeting, whichever scene is open.")]
-    public bool playOfficeMeetingOnPlay = true;
 }

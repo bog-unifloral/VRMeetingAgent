@@ -26,7 +26,6 @@ public static class MeetingRoomBuilder
     const float ColleagueAAngle = 30f;
     const float ColleagueBAngle = 150f;
 
-    [MenuItem("VR Meeting/Build Meeting Room")]
     public static void Build()
     {
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

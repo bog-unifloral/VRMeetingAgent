@@ -3,9 +3,9 @@
 //   1. Materials  (RoomMaterials)       when the models, textures or RoomMaterials.cs change
 //   2. Voices     (MeetingScriptTools)  when meeting_script.txt changes; needs Speaches, retries every 30 s
 //   3. Scene      (OfficeRoomBuilder)   when the builder, MeetingConfig.asset or a model changes
-// It also makes Play start OfficeMeeting, whichever scene is open (MeetingConfig > Play Office Meeting On Play).
-// What it last did is remembered in Library/VRMeeting (not in git). Turn steps off in MeetingConfig.
-// VR Meeting > Sync Everything Now runs all three steps, forced.
+// It also opens OfficeMeeting when Unity starts, and makes Play start it, whichever scene is open.
+// What it last did is remembered in Library/VRMeeting (not in git).
+// VR Meeting > Sync Now runs all three steps, forced.
 
 using System.Collections.Generic;
 using System.IO;
@@ -59,7 +59,7 @@ public static class MeetingAutoSync
         if (retryAt <= 0 || t < retryAt) retryAt = t;
     }
 
-    [MenuItem("VR Meeting/Sync Everything Now")]
+    [MenuItem("VR Meeting/Sync Now")]
     static void SyncNow() => Run(true);
 
     static void Run(bool force)
@@ -70,22 +70,22 @@ public static class MeetingAutoSync
             RetryIn(3);
             return;
         }
-        var cfg = OfficeRoomBuilder.Config();
-        EditorSceneManager.playModeStartScene = cfg.playOfficeMeetingOnPlay
-            ? AssetDatabase.LoadAssetAtPath<SceneAsset>(OfficeRoomBuilder.SceneAssetPath)
-            : null;
+        OfficeRoomBuilder.Config();   // creates MeetingConfig.asset the first time
+        OpenMeetingOncePerSession();
+        EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(OfficeRoomBuilder.SceneAssetPath);
 
         // 1. Materials
         string mh = Hash(MaterialInputs.Concat(Directory.Exists(TextureFolder)
             ? Directory.GetFiles(TextureFolder, "*.png").OrderBy(f => f) : Enumerable.Empty<string>()));
         if (force || mh != Read("materials"))
         {
+            BuildAssetImportSettings.ApplyToExisting();
             RoomMaterials.Apply();
             Write("materials", mh);
         }
 
         // 2. Voices
-        if ((force || cfg.autoGenerateLines) && !MeetingScriptTools.LinesUpToDate())
+        if (!MeetingScriptTools.LinesUpToDate())
         {
             if (MeetingScriptTools.SpeachesReachable())
             {
@@ -103,7 +103,6 @@ public static class MeetingAutoSync
         }
 
         // 3. Scene
-        if (force || cfg.autoBuild)
         {
             string sh = SceneHash();
             if (force || sh != Read("scene") || !File.Exists(OfficeRoomBuilder.SceneAssetPath))
@@ -121,12 +120,24 @@ public static class MeetingAutoSync
                 {
                     warnedUntitled = false;
                     Write("scene", SceneHash());
-                    EditorSceneManager.playModeStartScene = cfg.playOfficeMeetingOnPlay
-                        ? AssetDatabase.LoadAssetAtPath<SceneAsset>(OfficeRoomBuilder.SceneAssetPath) : null;
+                    EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(OfficeRoomBuilder.SceneAssetPath);
+                    OpenMeetingOncePerSession();
                 }
                 else RetryIn(30);
             }
         }
+    }
+
+    // When Unity starts, show the meeting scene instead of whatever was open last (often the template's SampleScene).
+    static void OpenMeetingOncePerSession()
+    {
+        const string key = "VRMeeting.OpenedOnStart";
+        if (SessionState.GetBool(key, false)) return;
+        if (!File.Exists(OfficeRoomBuilder.SceneAssetPath)) return;   // opened after the first build instead
+        SessionState.SetBool(key, true);
+        if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().path == OfficeRoomBuilder.SceneAssetPath) return;
+        if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            EditorSceneManager.OpenScene(OfficeRoomBuilder.SceneAssetPath);
     }
 
     // The meeting lines asset only matters to the scene by existing (the scene links to it),

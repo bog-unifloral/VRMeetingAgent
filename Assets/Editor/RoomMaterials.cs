@@ -1,5 +1,4 @@
 // Gives the office and the Renderpeople characters proper URP materials.
-// Menu: VR Meeting > Apply Room And Character Materials
 //
 // Office (office_meeting.fbx): most of its original materials were Blender-only and arrived as plain grey.
 // This creates URP Lit materials from the textures in Assets/MeetingRoom/Textures (wood floor, marble,
@@ -52,7 +51,6 @@ public static class RoomMaterials
         ("default",           false, new Spec { name = "WallPlaster", tex = "wall_plaster", tiling = new Vector2(3f, 3f), smooth = 0.2f }),
     };
 
-    [MenuItem("VR Meeting/Apply Room And Character Materials")]
     public static void Apply()
     {
         EnsureFolder(MatFolder);

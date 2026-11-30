@@ -1,7 +1,6 @@
 // Builds the office meeting scene, Assets/Scenes/OfficeMeeting.unity.
-// Runs automatically (MeetingAutoSync) when this file, MeetingConfig.asset or a model changes;
-// VR Meeting > Build Office Meeting Room forces it. The scene is generated: change the config or this
-// builder, not the scene, because the next build replaces it. It contains:
+// Runs automatically (MeetingAutoSync) when this file, MeetingConfig.asset or a model changes. The scene is generated: change the config or this
+// builder, not the scene, because the next build replaces it. VR Meeting > Sync Now forces a build. It contains:
 //   - the trimmed office (office_meeting.fbx): table at the origin, chairs Seat_1..3 at 120 degrees
 //   - you (XR Origin) in Seat_1
 //   - Maya (Renderpeople Sophia) in Seat_2 and Jordan (Renderpeople Nathan) in Seat_3, seated, with
@@ -19,6 +18,8 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 
 public static class OfficeRoomBuilder
 {
@@ -60,9 +61,6 @@ public static class OfficeRoomBuilder
         MixamoFolder + "X Bot@Sitting And Pointing.fbx", MixamoFolder + "X Bot@Sitting Disbelief.fbx",
         MixamoFolder + "X Bot@Thoughtful Head Nod.fbx",
     };
-
-    [MenuItem("VR Meeting/Build Office Meeting Room")]
-    static void BuildFromMenu() => Build();
 
     // Builds the scene in the background: it opens as an extra scene, is saved, and is closed again,
     // so the scene you are editing is not touched. If OfficeMeeting itself is open, it is replaced
@@ -243,7 +241,6 @@ public static class OfficeRoomBuilder
         anim.runtimeAnimatorController = controller;
         anim.applyRootMotion = false;
         anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-        FitToChair(go, anim, seat, tableCentre);
 
         var bounds = RendererBounds(go);
         if (bounds.size.y < 1.3f || bounds.size.y > 2.2f)
@@ -258,6 +255,7 @@ public static class OfficeRoomBuilder
 
         var avatar = go.AddComponent<ColleagueAvatar>();
         avatar.voice = voice;
+        FitToChair(go, anim, seat, tableCentre);   // last: adding objects or components resets the pose
         return new Person { avatar = avatar, voice = voice, head = head != null ? head : go.transform };
     }
 
@@ -282,7 +280,6 @@ public static class OfficeRoomBuilder
         anim.runtimeAnimatorController = controller;
         anim.applyRootMotion = false;
         anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-        FitToChair(go, anim, seat, tableCentre);
 
         var self = go.AddComponent<SelfAvatar>();
         self.leftRotationOffset = cfg.leftHandRotationOffset;
@@ -299,6 +296,7 @@ public static class OfficeRoomBuilder
             self.rightController = FindDeep(origin.transform, "Right Controller");
         }
         EditorUtility.SetDirty(self);
+        FitToChair(go, anim, seat, tableCentre);   // last: adding objects or components resets the pose
     }
 
     // Poses the avatar in Sitting Idle, measures where its hips are, and moves it so the hips
@@ -314,24 +312,39 @@ public static class OfficeRoomBuilder
         var toTable = Vector3.ProjectOnPlane(tableCentre - chair.center, Vector3.up).normalized;
         var seatCentre = new Vector3(chair.center.x, seatTop, chair.center.z) + toTable * cfg.seatForward;
 
-        Vector3 hipsLocal;
         var rot = go.transform.rotation;
-        bool started = !AnimationMode.InAnimationMode();
-        if (started) AnimationMode.StartAnimationMode();
+        var pos = go.transform.position;
+
+        // Evaluate Sitting Idle once on this avatar. The pose stays on the bones, so the Scene view shows
+        // people sitting (Play animates from here), and we can measure where the hips end up.
+        var hips = anim.GetBoneTransform(HumanBodyBones.Hips);
+        if (hips == null) return;
+        var bones = go.GetComponentsInChildren<Transform>(true).Where(t => t != go.transform).ToArray();
+        var pose = new (Vector3 p, Quaternion r)[bones.Length];
+        Vector3 hipsLocal;
+        var graph = PlayableGraph.Create("SeatPose");
         try
         {
-            AnimationMode.BeginSampling();
-            AnimationMode.SampleAnimationClip(go, idle, 0f);
-            AnimationMode.EndSampling();
-            var hips = anim.GetBoneTransform(HumanBodyBones.Hips);
-            if (hips == null) return;
-            hipsLocal = Quaternion.Inverse(go.transform.rotation) * (hips.position - go.transform.position);
+            var output = AnimationPlayableOutput.Create(graph, "pose", anim);
+            var clipPlayable = AnimationClipPlayable.Create(graph, idle);
+            clipPlayable.SetApplyFootIK(false);
+            output.SetSourcePlayable(clipPlayable);
+            graph.Evaluate(0f);
+            go.transform.SetPositionAndRotation(pos, rot);
+            hipsLocal = Quaternion.Inverse(rot) * (hips.position - pos);
+            for (int i = 0; i < bones.Length; i++) pose[i] = (bones[i].localPosition, bones[i].localRotation);
         }
-        finally { if (started) AnimationMode.StopAnimationMode(); }
+        finally { graph.Destroy(); }   // this puts the default pose back, so write the seated one again
 
-        go.transform.rotation = rot;
+        go.transform.SetPositionAndRotation(pos, rot);
+        for (int i = 0; i < bones.Length; i++)
+        {
+            bones[i].SetLocalPositionAndRotation(pose[i].p, pose[i].r);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(bones[i]);   // keep the pose when saved
+        }
         var target = seatCentre + Vector3.up * cfg.hipsAboveSeat;
         go.transform.position = target - rot * hipsLocal;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(go.transform);
     }
 
     static void Wire(Person p, string id, ColleaguePlayer player, AgentVoice agent, Transform otherHead, Transform kit)

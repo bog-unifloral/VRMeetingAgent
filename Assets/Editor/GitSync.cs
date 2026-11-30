@@ -1,7 +1,6 @@
 // One-step save to GitHub from Unity.
 //   VR Meeting > Save to GitHub           (Ctrl+Alt+S)  saves scenes and assets, commits everything with a
 //                                                        message that lists what changed, and pushes.
-//   VR Meeting > Save to GitHub With Message...          the same, with your own message.
 // The push runs in the background, so Unity does not freeze; the Console shows the result.
 // If GitHub has commits you do not have (for example from another computer), it pulls them first
 // (rebase) and pushes again. Sign-in is handled by Git Credential Manager, as in a normal git push.
@@ -23,9 +22,6 @@ public static class GitSync
 
     [MenuItem("VR Meeting/Save to GitHub %&s")]
     static void SaveToGitHub() => Save(null);
-
-    [MenuItem("VR Meeting/Save to GitHub With Message...")]
-    static void SaveWithMessage() => MessageWindow.Open();
 
     public static void Save(string message)
     {
@@ -114,31 +110,5 @@ public static class GitSync
             }
         }
         catch (Exception e) { return (-1, e.Message); }
-    }
-
-    class MessageWindow : EditorWindow
-    {
-        string message = "";
-
-        public static void Open()
-        {
-            var w = CreateInstance<MessageWindow>();
-            w.titleContent = new GUIContent("Save to GitHub");
-            w.minSize = new Vector2(420, 140);
-            w.ShowUtility();
-        }
-
-        void OnGUI()
-        {
-            EditorGUILayout.LabelField("Commit message (leave empty for an automatic one):");
-            message = EditorGUILayout.TextArea(message, GUILayout.MinHeight(60));
-            GUILayout.FlexibleSpace();
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                GUILayout.FlexibleSpace();
-                if (GUILayout.Button("Cancel", GUILayout.Width(90))) Close();
-                if (GUILayout.Button("Save and push", GUILayout.Width(120))) { Close(); Save(message); }
-            }
-        }
     }
 }

@@ -76,9 +76,6 @@ public static class MeetingScriptTools
     class Job { public string speaker, text, tag; public Action<AudioClip> assign; }
 
     // ---------- Generate ----------
-    [MenuItem("VR Meeting/Generate Colleague Lines")]
-    static void GenerateFromMenu() => Generate(true);
-
     // Returns true when every clip exists and MeetingScript.asset is saved.
     public static bool Generate(bool interactive)
     {
@@ -343,7 +340,6 @@ public static class MeetingScriptTools
     }
 
     // ---------- Add the player to a scene ----------
-    [MenuItem("VR Meeting/Add Colleague Player to Open Scene")]
     public static void AddToOpenScene()
     {
         var headA = FindHead("Colleague_A");
