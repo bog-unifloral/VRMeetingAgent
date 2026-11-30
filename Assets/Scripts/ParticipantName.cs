@@ -5,8 +5,8 @@
 // the lines with {NAME} are spoken again with that name (Kokoro, through Speaches) before the
 // meeting starts. All other lines stay as they are. Speaches must be running for this.
 //
-// The panel shows in the top-left of the Game view (the laptop screen) while the meeting is not
-// running. "Say it as" is optional: a spelling that Kokoro pronounces better, e.g. "TAH-yo".
+// The panel shows in the top-left of the Game view (the laptop screen) at the start of Play and
+// hides once the name is ready. Press N (meeting not running) to show it again. "Say it as" is optional: a spelling that Kokoro pronounces better, e.g. "TAH-yo".
 // The last name entered is remembered for the next Play.
 
 using System.Collections;
@@ -34,6 +34,7 @@ public class ParticipantName : MonoBehaviour
     string nameField, sayAsField;
     ColleaguePlayer player;
     GUIStyle box, label;
+    bool panelOpen = true;
 
     void Awake()
     {
@@ -44,6 +45,19 @@ public class ParticipantName : MonoBehaviour
     }
 
     void OnDisable() => OperatorTyping = false;
+
+    void Update()
+    {
+        if (panelOpen || Preparing || (player != null && player.IsRunning)) return;
+        bool n;
+#if ENABLE_INPUT_SYSTEM
+        var kb = UnityEngine.InputSystem.Keyboard.current;
+        n = kb != null && kb.nKey.wasPressedThisFrame;
+#else
+        n = Input.GetKeyDown(KeyCode.N);
+#endif
+        if (n) panelOpen = true;
+    }
 
     // ---------- used by ColleaguePlayer ----------
     public AudioClip ClipFor(MeetingScript.Line l) => l != null && clips.TryGetValue(l, out var c) ? c : l?.clip;
@@ -57,10 +71,9 @@ public class ParticipantName : MonoBehaviour
     // ---------- panel ----------
     void OnGUI()
     {
-        if (player != null && player.IsRunning)
+        if (!panelOpen || (player != null && player.IsRunning))
         {
             OperatorTyping = false;
-            GUI.Label(new Rect(10, 10, 400, 22), "Participant: " + DisplayName);
             return;
         }
 
@@ -120,6 +133,7 @@ public class ParticipantName : MonoBehaviour
         if (string.IsNullOrEmpty(spoken) || spoken == DefaultName)
         {
             Status = "Ready";
+            panelOpen = false;
             Debug.Log("[Name] Participant: " + display + " (the generated lines already use \"" + DefaultName + "\").");
             yield break;
         }
@@ -158,6 +172,7 @@ public class ParticipantName : MonoBehaviour
             (j.prompt ? prompts : clips)[j.line] = clip;
         }
         Preparing = false;
+        if (failed == 0) panelOpen = false;   // keep it open to show a problem
         Status = failed == 0 ? "Ready" : failed + " lines still say \"" + DefaultName + "\". Is Speaches running?";
         Debug.Log("[Name] Participant: " + display + " (said as \"" + spoken + "\"). " + (jobs.Count - failed) + " of " +
                   jobs.Count + " named lines voiced in " + (timer.ElapsedMilliseconds / 1000f).ToString("0.0") + " s.");
