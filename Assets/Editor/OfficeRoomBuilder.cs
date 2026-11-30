@@ -212,6 +212,7 @@ public static class OfficeRoomBuilder
         player.replyGap = cfg.replyGap;
         player.bidToGoAhead = cfg.bidToGoAhead;
         player.gapAfterAgent = cfg.gapAfterAgent;
+        player.config = cfg;   // Kit mode, go-ahead and timings are read from here at the start of each run
         if (player.script == null) Debug.LogWarning("[OfficeBuilder] No meeting lines yet; they are added when they are generated.");
 
         Wire(maya, "B", player, agentVoice, jordan.head, agentGo.transform);

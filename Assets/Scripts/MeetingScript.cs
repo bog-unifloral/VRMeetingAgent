@@ -21,6 +21,7 @@ public class MeetingScript : ScriptableObject
 
         public string scene;          // scene title that starts at this line, or ""
         public string condition;      // "", "kit" (only if Kit just spoke), "nokit" (only if it did not)
+        public string kitMode;        // "", "on" (WITH-KIT: only in runs with Kit), "off" (NO-KIT: only in runs without Kit)
         public bool bridge;           // say a short acknowledgment first if Alex just spoke
         public float bargeAfter = -1; // >= 0: start this many seconds after Kit starts speaking, cutting Kit off
 

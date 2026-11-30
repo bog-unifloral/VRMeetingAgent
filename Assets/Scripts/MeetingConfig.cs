@@ -38,6 +38,20 @@ public class MeetingConfig : ScriptableObject
     public float micThreshold = 0.02f;
     public float othersSpeakingFactor = 2.5f;
 
+    [Header("Kit behaviour (the operator panel can change mode and go-ahead before each run)")]
+    [Tooltip("Auto: Kit bids by itself after silence. WizardOfOz: the operator makes Kit bid. Off: no Kit (comparison condition).")]
+    public KitMode kitMode = KitMode.Auto;
+    [Tooltip("ParticipantOnly: Kit speaks only if the participant accepts. ParticipantThenColleague: if the participant does not answer in time, a colleague says 'Go ahead, Kit'.")]
+    public GoAheadPolicy goAhead = GoAheadPolicy.ParticipantThenColleague;
+    [Tooltip("Silence from everyone, in seconds, before Kit bids at a blindspot or stall moment (Auto).")]
+    public float silenceBeforeBid = 3f;
+    [Tooltip("ParticipantThenColleague: seconds the participant has to accept or waive before a colleague gives the go-ahead.")]
+    public float colleagueGoAheadAfter = 1.2f;
+    [Tooltip("ParticipantOnly: if the participant neither accepts nor waives within this time, Kit yields (a safety limit).")]
+    public float maxBidWait = 10f;
+    [Tooltip("Kit stops when the participant talks over it for this many seconds.")]
+    public float bargeInYield = 0.4f;
+
     [Header("Meeting")]
     public float startDelay = 2f;
     public float endOfTurnSilence = 0.9f;
@@ -45,3 +59,6 @@ public class MeetingConfig : ScriptableObject
     public float bidToGoAhead = 0.6f;
     public float gapAfterAgent = 0.8f;
 }
+
+public enum KitMode { Auto, WizardOfOz, Off }
+public enum GoAheadPolicy { ParticipantOnly, ParticipantThenColleague }

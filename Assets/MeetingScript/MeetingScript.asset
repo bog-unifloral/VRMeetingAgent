@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MeetingScript
   m_EditorClassIdentifier: Assembly-CSharp::MeetingScript
   source: {fileID: 4900000, guid: 9494a1eb875bb1b49906ab9b0ec9603d, type: 3}
-  sourceHash: 13d6c30dd926a143
+  sourceHash: 08ccfd82f4c30c79
   nameA: Jordan
   nameB: Maya
   voiceA: am_michael
@@ -28,6 +28,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 2cfe07cf2e647ec4785f1775f172985e, type: 3}
     scene: 1 Scope for weeks one and two
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -44,6 +45,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 3cd0f404a0ba50647a02af253e7bbb09, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -60,6 +62,7 @@ MonoBehaviour:
     clip: {fileID: 0}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 2
@@ -76,6 +79,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 5731c7ee02d98e3498fbdab5603d70dc, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -92,6 +96,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 2b3d64f59edd9f74dbffe478e1da4b80, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -108,6 +113,7 @@ MonoBehaviour:
     clip: {fileID: 0}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 3
@@ -124,6 +130,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: db8289014ba28bf4cb8dc8a56768e81b, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 1
     bargeAfter: -1
     wait: 0
@@ -140,6 +147,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: d28a1cd642da803488b0dad137891cf0, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -156,6 +164,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: bfd5c4efe2c8b9b4e80bf781e1ce0874, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -172,6 +181,7 @@ MonoBehaviour:
     clip: {fileID: 0}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 2
@@ -188,6 +198,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 67ad42e8ae911ed4aa41a8e43edafb71, type: 3}
     scene: 2 Lab result alerts
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -204,6 +215,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: ed5494835e98e1240a9d1e6625271701, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -220,6 +232,7 @@ MonoBehaviour:
     clip: {fileID: 0}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 3
@@ -236,6 +249,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 990a0da9edcd781419f59b72f9f08ae6, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 1
     bargeAfter: -1
     wait: 0
@@ -252,6 +266,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: c4df9f144ba2ffb4785f430fa30c70de, type: 3}
     scene: 
     condition: kit
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -268,6 +283,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 9fce5da3c497444428c481b3c9bfd55a, type: 3}
     scene: 
     condition: nokit
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -284,6 +300,7 @@ MonoBehaviour:
     clip: {fileID: 0}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 2
@@ -300,6 +317,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 033268c0ea3d2e34e86f41f2221ca7ee, type: 3}
     scene: 3 Usability pass mark
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -316,6 +334,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 8c2ddd75fd602dc4596e6b11b32f5494, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -332,6 +351,7 @@ MonoBehaviour:
     clip: {fileID: 0}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 3
@@ -348,6 +368,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 08952f561f1dac04a8c52ee4a72d2669, type: 3}
     scene: 
     condition: kit
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -364,6 +385,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 22f2a9e6d04d57e4092819c09c57892c, type: 3}
     scene: 
     condition: nokit
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -380,6 +402,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 0803a0b20f1be6c4b86c348470369d28, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -396,6 +419,7 @@ MonoBehaviour:
     clip: {fileID: 0}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 2
@@ -412,6 +436,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 1f1159cb9fd5d9f40bffbe6b83a9d6c0, type: 3}
     scene: 4 Where the data comes from
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -428,6 +453,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: e20a178c2f9c7464b8e71fff593c0469, type: 3}
     scene: 
     condition: 
+    kitMode: on
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -444,6 +470,7 @@ MonoBehaviour:
     clip: {fileID: 0}
     scene: 
     condition: 
+    kitMode: on
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -460,6 +487,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: b8be5f91ea515d840a4c29cb7d15a2cc, type: 3}
     scene: 
     condition: 
+    kitMode: on
     bridge: 0
     bargeAfter: 2.6
     wait: 0
@@ -476,6 +504,75 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: ab1599a178fc3be468aa763084e2fd7b, type: 3}
     scene: 
     condition: 
+    kitMode: on
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Does anyone know how portals usually pull appointments out of the EHR?
+    clip: {fileID: 8300000, guid: e2735f8a357e28843a25670a9a9f6b81, type: 3}
+    scene: 
+    condition: 
+    kitMode: off
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: alex?
+    speaker: 
+    gapBefore: 0.5
+    pauseLabel: 
+    text: 
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    kitMode: off
+    bridge: 0
+    bargeAfter: -1
+    wait: 3
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0.5
+    pauseLabel: 
+    text: I think there's some kind of standard for it. I'll look it up after this.
+    clip: {fileID: 8300000, guid: 240944ea5c7196f499573158f49013ad, type: 3}
+    scene: 
+    condition: 
+    kitMode: off
+    bridge: 1
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Whatever we use, let's test with fake patients, so we never touch real patient data. {NAME}, does that work for you?
+    clip: {fileID: 8300000, guid: d5fa6ba8c0ad3fc4d8b6c7ddd72162ab, type: 3}
+    scene: 
+    condition: 
+    kitMode: off
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -492,6 +589,7 @@ MonoBehaviour:
     clip: {fileID: 0}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 4
@@ -505,9 +603,27 @@ MonoBehaviour:
     gapBefore: 0.5
     pauseLabel: 
     text: I'll set up the sandbox in week one.
-    clip: {fileID: 8300000, guid: 83603b2fe8cce7547b8304cb06efd1c6, type: 3}
+    clip: {fileID: 8300000, guid: 9341944d08883c341b79e58d38bdd7bf, type: 3}
     scene: 
     condition: 
+    kitMode: on
+    bridge: 1
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0.5
+    pauseLabel: 
+    text: I'll find out how the data gets in by week one.
+    clip: {fileID: 8300000, guid: 9e561307efe681b438a6afc9fea38e46, type: 3}
+    scene: 
+    condition: 
+    kitMode: off
     bridge: 1
     bargeAfter: -1
     wait: 0
@@ -521,9 +637,10 @@ MonoBehaviour:
     gapBefore: 0.5
     pauseLabel: 
     text: Good. Same time next week? Thanks, {NAME}.
-    clip: {fileID: 8300000, guid: 58fe9177f5e6a5243b2d243199875330, type: 3}
+    clip: {fileID: 8300000, guid: 4881af845cecb254496e41cdc23446e4, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -541,6 +658,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 335ac5a162670c941bb9723e03dd80f4, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -557,6 +675,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 168bf6b12fc929d44a7db98c405f9a55, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -573,6 +692,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 1eeee716e264f4b4994162e03aa2fd0b, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -589,6 +709,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: cdb4d5029393bf74690d214980ab5580, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -605,6 +726,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 15549a91a9129a643b646d89727c7bba, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -621,6 +743,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 2cd7e46cfdc74af43967b1cf4ecb2ccc, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -637,6 +760,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 701cd518c1885904ba2d862b4c02d63d, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -653,6 +777,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 303a1da909dd7b141925f087e5c38724, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -669,6 +794,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 3108749eed3182a4f858e4fb97371c3e, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -685,6 +811,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: fc38be91be1c49348b7c8a29647cc476, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -701,6 +828,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 103dd9b2381048148a6ac0458b39645e, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -717,6 +845,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 5547357b7e8113249867b9dc846621f9, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -733,6 +862,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: e3cfd2d7f9a44754d9ff0451f48d5fc7, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -749,6 +879,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 6263aa3e1ad237d4d98449b09f55ca7f, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -766,6 +897,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 3047db47e4670c544be752e8ab1012c4, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -782,6 +914,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: a8eceb9c94c1c51429a11890fa93dc11, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -799,6 +932,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 600ecc10959479541ab44f0ac68abb41, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -815,6 +949,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 0d4d8babb3bf4c54ba20a4294788b400, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0
@@ -831,6 +966,7 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 6e206e6940ebf1e448b8071dbd1107d8, type: 3}
     scene: 
     condition: 
+    kitMode: 
     bridge: 0
     bargeAfter: -1
     wait: 0

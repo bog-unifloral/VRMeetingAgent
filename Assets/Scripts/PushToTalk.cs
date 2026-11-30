@@ -1,5 +1,6 @@
 // Push-to-talk test of the full pipeline.
-// Hold A on the right controller (or Space on the keyboard), speak, and let go.
+// Hold the trigger on the left controller (or Space on the keyboard), speak, and let go.
+// The left controller is Kit's alone: trigger talks to Kit, X accepts its bid, Y waives it.
 // The agent transcribes what you said, writes a short reply, turns it into speech,
 // plays its cue, and speaks from the middle of the table.
 // The Console shows what it heard, what it said, and how long each step took.
@@ -46,7 +47,7 @@ public class PushToTalk : MonoBehaviour
     void Start()
     {
         Debug.Log("[PTT] Microphones found: " + string.Join(" | ", Microphone.devices));
-        Debug.Log("[PTT] Hold A on the right controller (or Space) to talk to the agent.");
+        Debug.Log("[PTT] Hold the left trigger (or Space) to talk to Kit.");
     }
 
     void Update()
@@ -60,8 +61,8 @@ public class PushToTalk : MonoBehaviour
 
     static bool TalkButtonHeld()
     {
-        var right = InputDevices.GetDeviceAtXRNode(XRNode.RightHand);
-        if (right.isValid && right.TryGetFeatureValue(UnityEngine.XR.CommonUsages.primaryButton, out bool a) && a)
+        var left = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
+        if (left.isValid && left.TryGetFeatureValue(UnityEngine.XR.CommonUsages.triggerButton, out bool held) && held)
             return true;
 #if ENABLE_INPUT_SYSTEM
         var kb = UnityEngine.InputSystem.Keyboard.current;

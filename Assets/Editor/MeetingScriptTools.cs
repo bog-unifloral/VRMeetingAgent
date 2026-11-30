@@ -14,7 +14,7 @@
 // Script rows (see the comments at the top of meeting_script.txt):
 //   VOICE A am_michael | NAME A Jordan | SCENE 2 Title | PAUSE 3 label
 //   A: text | A~: text (bridge) | IF-KIT A: text | IF-NO-KIT A: text | BARGE 2.5 A: text
-//   ALEX [wait] [A: prompt] | ALEX? [wait] | KIT-SAYS label
+//   ALEX [wait] [A: prompt] | ALEX? [wait] | KIT-SAYS label | WITH-KIT <row> | NO-KIT <row>
 //   ACK A: text | ACK long A: text | GOAHEAD B: text | KIT label: text
 //   {NAME} in any text: generated as "Alex"; ParticipantName re-voices it with the real name in Play.
 
@@ -184,11 +184,23 @@ public static class MeetingScriptTools
             string row = rows[n].Trim();
             if (row.Length == 0 || row.StartsWith("#")) continue;
             string where = "Line " + (n + 1) + ": ";
+            // WITH-KIT / NO-KIT in front of a row: the row only runs with Kit (Auto, WizardOfOz) / without Kit (Off).
+            string modeCond = "";
+            {
+                var first = row.Split(new[] { ' ', '\t' }, 2);
+                string w0 = first[0].ToUpperInvariant();
+                if ((w0 == "WITH-KIT" || w0 == "NO-KIT") && first.Length > 1)
+                {
+                    modeCond = w0 == "WITH-KIT" ? "on" : "off";
+                    row = first[1].Trim();
+                }
+            }
             var parts = row.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
             string word = parts[0].ToUpperInvariant();
 
             MeetingScript.Line Add(MeetingScript.Line l)
             {
+                l.kitMode = modeCond;
                 l.gapBefore = pendingGap ?? (p.lines.Count == 0 ? 0f : DefaultGap);
                 l.pauseLabel = pendingLabel;
                 l.scene = pendingScene;

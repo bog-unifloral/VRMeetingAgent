@@ -101,7 +101,7 @@ public class ParticipantName : MonoBehaviour
         GUI.enabled = true;
         GUILayout.Label(Status, label);
         GUILayout.EndHorizontal();
-        GUILayout.Label("Then press Enter (outside the fields) or B to start.", label);
+        GUILayout.Label("Then start the meeting (Enter outside the fields, or the panel).", label);
         GUILayout.EndArea();
 
         if ((use || enter) && !Preparing)

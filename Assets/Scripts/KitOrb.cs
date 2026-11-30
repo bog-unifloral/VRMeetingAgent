@@ -45,6 +45,15 @@ public class KitOrb : MonoBehaviour
         agent.OnSpeechEnd -= SpeechEnd;
     }
 
+    // Off condition: Kit is not in the meeting, so the speaker shows no light.
+    public void SetPresent(bool present)
+    {
+        enabled = present;
+        if (present) return;
+        if (mat != null) mat.SetColor("_EmissionColor", Color.black);
+        if (glow != null) glow.intensity = 0f;
+    }
+
     void Cue() => pulse = 1f;
     void SpeechStart() => speaking = true;
     void SpeechEnd() => speaking = false;

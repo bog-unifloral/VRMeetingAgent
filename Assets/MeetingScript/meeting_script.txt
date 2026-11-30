@@ -8,13 +8,16 @@
 #   VOICE A am_michael        Kokoro voice for A, B or KIT
 #   NAME A Jordan             name shown in the Console
 #   SCENE 2 Title             marks where a scene starts
-#   PAUSE 3 label             silence before the next row; labels blindspot / stall allow a Kit bid (press K)
+#   PAUSE 3 label             silence before the next row; labels blindspot / stall are where Kit can bid
+#                             (Auto: after 3 s of silence; Wizard of Oz: when the operator says)
 #   A: text                   a line (speaker A or B)
 #   A~: text                  bridge line: a short acknowledgment first, if Alex just spoke
 #   ALEX 3 A: prompt          Alex's turn. If he is silent for 3 s, A asks the prompt once, then the meeting goes on
 #   ALEX? 2                   optional Alex turn: waits 2 s for him to start, no prompt
 #   IF-KIT A: text            only if Kit just spoke
 #   IF-NO-KIT A: text         only if Kit did not speak
+#   WITH-KIT <row>            the row only runs with Kit (Auto, Wizard of Oz)
+#   NO-KIT <row>              the row only runs without Kit (Off, the comparison condition)
 #   KIT-SAYS invoked          Kit says its "invoked" line now (cue, then speech)
 #   BARGE 2.6 A: text         starts 2.6 s after Kit starts speaking and cuts Kit off
 #   ACK A: text               acknowledgments used by bridge lines (one is picked at random, no repeats)
@@ -87,10 +90,15 @@ ALEX? 2
 SCENE 4 Where the data comes from
 PAUSE 1.5
 A: For the appointment view, I still need to know where the data comes from.
-B: Kit, how do portals usually pull appointments out of the EHR?
-KIT-SAYS invoked
-BARGE 2.6 A: Oh, FHIR, right! The Epic sandbox has test patients for that.
-B: Then let's use the sandbox, so we never touch real patient data. {NAME}, does that work for you?
+WITH-KIT B: Kit, how do portals usually pull appointments out of the EHR?
+WITH-KIT KIT-SAYS invoked
+WITH-KIT BARGE 2.6 A: Oh, FHIR, right! The Epic sandbox has test patients for that.
+WITH-KIT B: Then let's use the sandbox, so we never touch real patient data. {NAME}, does that work for you?
+NO-KIT B: Does anyone know how portals usually pull appointments out of the EHR?
+NO-KIT ALEX? 3
+NO-KIT A~: I think there's some kind of standard for it. I'll look it up after this.
+NO-KIT B: Whatever we use, let's test with fake patients, so we never touch real patient data. {NAME}, does that work for you?
 ALEX 4
-A~: I'll set up the sandbox in week one.
+WITH-KIT A~: I'll set up the sandbox in week one.
+NO-KIT A~: I'll find out how the data gets in by week one.
 B: Good. Same time next week? Thanks, {NAME}.

@@ -4,6 +4,7 @@
 //   2. Voices     (MeetingScriptTools)  when meeting_script.txt changes; needs Speaches, retries every 30 s
 //   3. Scene      (OfficeRoomBuilder)   when the builder, MeetingConfig.asset or a model changes
 // It also opens OfficeMeeting when Unity starts, and makes Play start it, whichever scene is open.
+// If Speaches is not running, it starts it once per Unity session (SpeachesScript, in its own window).
 // What it last did is remembered in Library/VRMeeting (not in git).
 // VR Meeting > Sync Now runs all three steps, forced.
 
@@ -21,6 +22,7 @@ public static class MeetingAutoSync
 {
     const string StateFolder = "Library/VRMeeting";
     const string TextureFolder = "Assets/MeetingRoom/Textures";
+    const string SpeachesScript = @"D:\AI\start-speaches.ps1";
 
     static bool scheduled;
     static double retryAt;
@@ -71,6 +73,7 @@ public static class MeetingAutoSync
             return;
         }
         OfficeRoomBuilder.Config();   // creates MeetingConfig.asset the first time
+        StartSpeachesOncePerSession();
         OpenMeetingOncePerSession();
         EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(OfficeRoomBuilder.SceneAssetPath);
 
@@ -127,6 +130,29 @@ public static class MeetingAutoSync
                 else RetryIn(30);
             }
         }
+    }
+
+    // Opens the Speaches window if Speaches is not running. -ExecutionPolicy Bypass applies to this run
+    // only, so Windows' script policy does not block it. Once per Unity session, so a closed window stays closed.
+    static void StartSpeachesOncePerSession()
+    {
+        const string key = "VRMeeting.StartedSpeaches";
+        if (SessionState.GetBool(key, false)) return;
+        SessionState.SetBool(key, true);
+        if (MeetingScriptTools.SpeachesReachable()) return;
+        if (!File.Exists(SpeachesScript)) { Debug.LogWarning("[AutoSync] Speaches is not running and " + SpeachesScript + " was not found."); return; }
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+            {
+                FileName = "powershell.exe",
+                Arguments = "-NoExit -ExecutionPolicy Bypass -File \"" + SpeachesScript + "\"",
+                UseShellExecute = true,
+            });
+            Debug.Log("[AutoSync] Started Speaches in a new window. Keep it open while you work.");
+            RetryIn(20);
+        }
+        catch (System.Exception e) { Debug.LogWarning("[AutoSync] Could not start Speaches: " + e.Message); }
     }
 
     // When Unity starts, show the meeting scene instead of whatever was open last (often the template's SampleScene).

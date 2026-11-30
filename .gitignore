@@ -108,3 +108,6 @@ desktop.ini
 Secrets/
 
 _source/
+
+# Session logs hold participant data: keep them off GitHub
+SessionLogs/
