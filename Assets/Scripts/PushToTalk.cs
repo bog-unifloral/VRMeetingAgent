@@ -15,6 +15,8 @@ public class PushToTalk : MonoBehaviour
 {
     public OpenAIClient client;
     public AgentVoice agent;
+    [Tooltip("If set, the recording comes from the always-on microphone (needed when MicMonitor is running).")]
+    public MicMonitor mic;
 
     [Tooltip("Leave empty to use the Windows default microphone. The Console lists the names on Play.")]
     public string microphoneDevice = "";
@@ -36,6 +38,8 @@ public class PushToTalk : MonoBehaviour
     bool isRecording;
     bool busy;
     bool wasPressed;
+    long micStart;
+    bool UseMonitor => mic != null && mic.Running;
 
     string Device => string.IsNullOrEmpty(microphoneDevice) ? null : microphoneDevice;
 
@@ -69,27 +73,39 @@ public class PushToTalk : MonoBehaviour
 
     void StartRecording()
     {
-        recording = Microphone.Start(Device, false, maxRecordSeconds, MicRate);
+        if (UseMonitor) micStart = mic.SamplePosition;
+        else recording = Microphone.Start(Device, false, maxRecordSeconds, MicRate);
         isRecording = true;
         Debug.Log("[PTT] Listening...");
     }
 
     IEnumerator StopAndProcess()
     {
-        int samples = Microphone.GetPosition(Device);
-        Microphone.End(Device);
+        float[] data;
+        int channels = 1;
+        if (UseMonitor)
+        {
+            data = mic.GetSince(micStart);
+        }
+        else
+        {
+            int samples = Microphone.GetPosition(Device);
+            Microphone.End(Device);
+            if (recording == null) samples = 0;
+            channels = recording != null ? recording.channels : 1;
+            data = new float[samples * channels];
+            if (samples > 0) recording.GetData(data, 0);
+        }
         isRecording = false;
 
-        if (recording == null || samples < MicRate / 4)
+        if (data.Length / channels < MicRate / 4)
         {
             Debug.Log("[PTT] Too short, ignored.");
             yield break;
         }
 
         busy = true;
-        var data = new float[samples * recording.channels];
-        recording.GetData(data, 0);
-        byte[] wav = WavUtil.FromFloats(data, recording.channels, MicRate);
+        byte[] wav = WavUtil.FromFloats(data, channels, MicRate);
 
         var timer = System.Diagnostics.Stopwatch.StartNew();
         string error = null;

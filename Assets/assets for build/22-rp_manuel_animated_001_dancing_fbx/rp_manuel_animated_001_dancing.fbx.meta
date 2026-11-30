@@ -3,7 +3,12 @@ guid: 3e175c763d4387f489d745096f87f476
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: rp_manuel_animated_001_mat
+    second: {fileID: 2100000, guid: 084be2ba95aabf94ca3ebd9cef75fdc6, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

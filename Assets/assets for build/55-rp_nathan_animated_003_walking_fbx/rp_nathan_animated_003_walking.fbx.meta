@@ -3,7 +3,12 @@ guid: 207329ca9406d1041b6673b5c205985d
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: rp_nathan_animated_003_mat
+    second: {fileID: 2100000, guid: 5c023957ef0e0ff48871dca11369a330, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

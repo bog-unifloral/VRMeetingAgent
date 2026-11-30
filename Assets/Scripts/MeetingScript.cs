@@ -1,7 +1,5 @@
-// The scripted meeting as Unity data: every colleague line with its speaker, the silence
-// before it, an optional pause label, and the generated audio clip.
-// Made from Assets/MeetingScript/meeting_script.txt by  VR Meeting > Generate Colleague Lines.
-// Do not edit the lines here; edit the text file and generate again.
+// The scripted meeting as Unity data. Made from Assets/MeetingScript/meeting_script.txt by
+// VR Meeting > Generate Colleague Lines. Do not edit here; edit the text file and generate again.
 
 using System;
 using System.Collections.Generic;
@@ -12,17 +10,39 @@ public class MeetingScript : ScriptableObject
     [Serializable]
     public class Line
     {
-        public string speaker;      // "A" or "B"
-        public float gapBefore;     // seconds of silence between the previous line and this one
-        public string pauseLabel;   // "" for an ordinary gap, else e.g. "open-floor" or "late-start"
+        [Tooltip("line, alex, alex? (optional Alex slot) or kit (Kit speaks now)")]
+        public string kind = "line";
+        public string speaker;        // "A" or "B" for colleague lines
+        public float gapBefore;       // seconds of silence before this line
+        public string pauseLabel;     // "" for an ordinary gap, else e.g. "blindspot", "stall"
         [TextArea(1, 4)] public string text;
         public AudioClip clip;
+
+        public string scene;          // scene title that starts at this line, or ""
+        public string condition;      // "", "kit" (only if Kit just spoke), "nokit" (only if it did not)
+        public bool bridge;           // say a short acknowledgment first if Alex just spoke
+        public float bargeAfter = -1; // >= 0: start this many seconds after Kit starts speaking, cutting Kit off
+
+        // Alex slots
+        public float wait;            // seconds of silence before prompting Alex or moving on
+        public string promptSpeaker;  // who asks Alex if he stays silent
+        [TextArea(1, 2)] public string promptText;
+        public AudioClip promptClip;
+
+        public string label;          // for Kit lines: blindspot, stall, invoked
     }
 
     public TextAsset source;
+    [Tooltip("Hash of meeting_script.txt when the voices were generated; used to spot changes.")]
+    public string sourceHash;
     public string nameA = "A";
     public string nameB = "B";
     public List<Line> lines = new List<Line>();
+    public List<Line> acks = new List<Line>();       // short acknowledgments per speaker, for bridges
+    public List<Line> goAheads = new List<Line>();   // "Go ahead, Kit." per speaker
+    public List<Line> kitLines = new List<Line>();   // Kit's prepared lines by label
 
     public string NameOf(string speaker) => speaker == "A" ? nameA : speaker == "B" ? nameB : speaker;
+
+    public Line KitLine(string label) => kitLines.Find(k => k.label == label);
 }

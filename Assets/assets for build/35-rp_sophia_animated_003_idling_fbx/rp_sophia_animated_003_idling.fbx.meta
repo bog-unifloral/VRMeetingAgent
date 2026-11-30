@@ -3,7 +3,12 @@ guid: 3aa1c209c32b37649be8b717728be0ff
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: rp_sophia_animated_003_mat
+    second: {fileID: 2100000, guid: 99e6b372e98dde345922b37f3b41149d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
