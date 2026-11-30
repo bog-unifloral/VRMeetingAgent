@@ -52,6 +52,7 @@ public class PushToTalk : MonoBehaviour
     void Update()
     {
         bool pressed = TalkButtonHeld();
+        if (ParticipantName.OperatorTyping && !isRecording) { wasPressed = pressed; return; }   // Space typed in the name panel
         if (pressed && !wasPressed && !busy) StartRecording();
         if (!pressed && wasPressed && isRecording) StartCoroutine(StopAndProcess());
         wasPressed = pressed;

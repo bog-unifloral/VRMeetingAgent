@@ -1,5 +1,6 @@
-// The scripted meeting as Unity data. Made from Assets/MeetingScript/meeting_script.txt by
-// VR Meeting > Generate Colleague Lines. Do not edit here; edit the text file and generate again.
+// The scripted meeting as Unity data. Made from Assets/MeetingScript/meeting_script.txt by the
+// auto-sync (MeetingScriptTools.Generate). Do not edit here; edit the text file.
+// Text may hold {NAME}: the clips say "Alex" there, and ParticipantName re-voices them in Play.
 
 using System;
 using System.Collections.Generic;
@@ -30,6 +31,7 @@ public class MeetingScript : ScriptableObject
         public AudioClip promptClip;
 
         public string label;          // for Kit lines: blindspot, stall, invoked
+        public bool longTurn;         // for acknowledgments: used after a long Alex turn ("Let's park that.")
     }
 
     public TextAsset source;
@@ -37,12 +39,17 @@ public class MeetingScript : ScriptableObject
     public string sourceHash;
     public string nameA = "A";
     public string nameB = "B";
+    public string voiceA = "am_michael";
+    public string voiceB = "bf_emma";
+    public string voiceKit = "af_heart";
     public List<Line> lines = new List<Line>();
     public List<Line> acks = new List<Line>();       // short acknowledgments per speaker, for bridges
     public List<Line> goAheads = new List<Line>();   // "Go ahead, Kit." per speaker
     public List<Line> kitLines = new List<Line>();   // Kit's prepared lines by label
 
     public string NameOf(string speaker) => speaker == "A" ? nameA : speaker == "B" ? nameB : speaker;
+
+    public string VoiceOf(string speaker) => speaker == "A" ? voiceA : speaker == "B" ? voiceB : voiceKit;
 
     public Line KitLine(string label) => kitLines.Find(k => k.label == label);
 }

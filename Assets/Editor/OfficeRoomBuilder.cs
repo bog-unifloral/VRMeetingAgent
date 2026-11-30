@@ -255,6 +255,9 @@ public static class OfficeRoomBuilder
 
         var avatar = go.AddComponent<ColleagueAvatar>();
         avatar.voice = voice;
+        // Closed jaw = the jaw's rotation in the original model (the clips have no jaw data).
+        var modelJaw = ColleagueAvatar.FindJaw(model.GetComponent<Animator>(), model.transform);
+        if (modelJaw != null) { avatar.jawClosed = modelJaw.localRotation; avatar.hasJawClosed = true; }
         FitToChair(go, anim, seat, tableCentre);   // last: adding objects or components resets the pose
         return new Person { avatar = avatar, voice = voice, head = head != null ? head : go.transform };
     }

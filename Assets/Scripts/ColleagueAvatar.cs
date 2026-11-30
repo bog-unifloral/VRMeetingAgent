@@ -25,6 +25,9 @@ public class ColleagueAvatar : MonoBehaviour
     [Tooltip("Axis the jaw turns around, in the jaw bone's own space. Try X, Y or Z if the mouth moves sideways.")]
     public Vector3 jawAxis = Vector3.forward;
     public float jawGain = 10f;
+    [Tooltip("The jaw's closed rotation, read from the original model by the room builder.")]
+    public Quaternion jawClosed = Quaternion.identity;
+    public bool hasJawClosed;
     [Range(0.01f, 0.5f)] public float jawSmoothing = 0.07f;
 
     [Header("Gaze")]
@@ -54,9 +57,8 @@ public class ColleagueAvatar : MonoBehaviour
     void Awake()
     {
         anim = GetComponent<Animator>();
-        jaw = anim.GetBoneTransform(HumanBodyBones.Jaw);
-        if (jaw == null) jaw = FindDeep(transform, "jaw");
-        if (jaw != null) jawRest = jaw.localRotation;
+        jaw = FindJaw(anim, transform);
+        if (jaw != null) jawRest = hasJawClosed ? jawClosed : jaw.localRotation;
         else Debug.LogWarning("[ColleagueAvatar] " + name + ": no jaw bone found, the mouth will not move.");
     }
 
@@ -137,14 +139,13 @@ public class ColleagueAvatar : MonoBehaviour
         if (Random.value < nodChance) anim.SetTrigger(NodId);
     }
 
-    static Transform FindDeep(Transform t, string n)
+    // The humanoid jaw if mapped, else a bone whose name ends in "jaw" (Renderpeople: ..._jaw).
+    public static Transform FindJaw(Animator anim, Transform root)
     {
-        if (t.name == n) return t;
-        foreach (Transform c in t)
-        {
-            var r = FindDeep(c, n);
-            if (r != null) return r;
-        }
+        var j = anim != null && anim.isHuman ? anim.GetBoneTransform(HumanBodyBones.Jaw) : null;
+        if (j != null) return j;
+        foreach (var t in root.GetComponentsInChildren<Transform>(true))
+            if (t.name.ToLowerInvariant().EndsWith("jaw")) return t;
         return null;
     }
 }

@@ -15,7 +15,8 @@
 //   VOICE A am_michael | NAME A Jordan | SCENE 2 Title | PAUSE 3 label
 //   A: text | A~: text (bridge) | IF-KIT A: text | IF-NO-KIT A: text | BARGE 2.5 A: text
 //   ALEX [wait] [A: prompt] | ALEX? [wait] | KIT-SAYS label
-//   ACK A: text | GOAHEAD B: text | KIT label: text
+//   ACK A: text | ACK long A: text | GOAHEAD B: text | KIT label: text
+//   {NAME} in any text: generated as "Alex"; ParticipantName re-voices it with the real name in Play.
 
 using System;
 using System.Collections.Generic;
@@ -25,6 +26,8 @@ using System.Linq;
 using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -34,12 +37,12 @@ public static class MeetingScriptTools
     public const string ScriptTextPath = "Assets/MeetingScript/meeting_script.txt";
     public const string AssetPath = "Assets/MeetingScript/MeetingScript.asset";
     const string AudioFolder = "Assets/MeetingScript/Audio";
-    const string TtsUrl = "http://localhost:8000/v1/audio/speech";
+    const string TtsUrl = "http://127.0.0.1:8000/v1/audio/speech";   // not localhost: on Windows it tries IPv6 first and stalls ~2 s
     const string TtsModel = "speaches-ai/Kokoro-82M-v1.0-ONNX";
     const float DefaultGap = 0.5f;
 
     static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
-    static readonly HttpClient Ping = new HttpClient { Timeout = TimeSpan.FromSeconds(1.5) };
+    static readonly HttpClient Ping = new HttpClient { Timeout = TimeSpan.FromSeconds(3) };
 
     public static string ScriptHash()
     {
@@ -56,10 +59,13 @@ public static class MeetingScriptTools
         return !a.lines.Any(Missing) && !a.kitLines.Any(k => k.clip == null);
     }
 
+    public static string LastPingError = "";
+
     public static bool SpeachesReachable()
     {
-        try { Ping.GetAsync("http://localhost:8000/health").GetAwaiter().GetResult(); return true; }
-        catch { return false; }
+        // Task.Run: waiting on the main thread for an async call can deadlock in the Unity editor.
+        try { Task.Run(() => Ping.GetAsync("http://127.0.0.1:8000/health")).GetAwaiter().GetResult(); LastPingError = ""; return true; }
+        catch (Exception e) { LastPingError = e.GetBaseException().GetType().Name + ": " + e.GetBaseException().Message; return false; }
     }
 
     class Parsed
@@ -113,7 +119,7 @@ public static class MeetingScriptTools
                 { Debug.LogWarning("[MeetingScript] Cancelled. Clips made so far are kept."); return false; }
 
                 if (File.Exists(file)) { reused++; continue; }
-                byte[] wav = RequestSpeech(j.text, voice, out string error);
+                byte[] wav = RequestSpeech(Regex.Replace(j.text, @"\{NAME\}", ParticipantName.DefaultName, RegexOptions.IgnoreCase), voice, out string error);
                 if (wav == null)
                 {
                     Debug.LogError("[MeetingScript] Clip " + j.tag + " failed: " + error + "\nIs Speaches running (D:\\AI\\start-speaches.ps1)?");
@@ -144,6 +150,9 @@ public static class MeetingScriptTools
         asset.sourceHash = ScriptHash();
         asset.nameA = p.names.TryGetValue("A", out var na) ? na : "A";
         asset.nameB = p.names.TryGetValue("B", out var nb) ? nb : "B";
+        asset.voiceA = p.voices.TryGetValue("A", out var va) ? va : "am_michael";
+        asset.voiceB = p.voices.TryGetValue("B", out var vb) ? vb : "bf_emma";
+        asset.voiceKit = p.voices.TryGetValue("KIT", out var vk) ? vk : "af_heart";
         asset.lines = p.lines;
         asset.acks = p.acks;
         asset.goAheads = p.goAheads;
@@ -206,8 +215,11 @@ public static class MeetingScriptTools
                 case "ACK":
                 case "GOAHEAD":
                 {
-                    if (!SplitSpeaker(row.Substring(word.Length).Trim(), out string sp, out string said)) { error = where + word + " needs \"A: text\"."; return false; }
-                    (word == "ACK" ? p.acks : p.goAheads).Add(new MeetingScript.Line { kind = "line", speaker = sp, text = said });
+                    string rest = row.Substring(word.Length).Trim();
+                    bool longTurn = word == "ACK" && rest.StartsWith("long ", StringComparison.OrdinalIgnoreCase);
+                    if (longTurn) rest = rest.Substring(5).Trim();
+                    if (!SplitSpeaker(rest, out string sp, out string said)) { error = where + word + " needs \"A: text\"."; return false; }
+                    (word == "ACK" ? p.acks : p.goAheads).Add(new MeetingScript.Line { kind = "line", speaker = sp, text = said, longTurn = longTurn });
                     continue;
                 }
                 case "KIT":
@@ -290,8 +302,8 @@ public static class MeetingScriptTools
         try
         {
             var content = new StringContent(JsonUtility.ToJson(body), Encoding.UTF8, "application/json");
-            var response = Http.PostAsync(TtsUrl, content).GetAwaiter().GetResult();
-            byte[] data = response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+            var response = Task.Run(() => Http.PostAsync(TtsUrl, content)).GetAwaiter().GetResult();
+            byte[] data = Task.Run(() => response.Content.ReadAsByteArrayAsync()).GetAwaiter().GetResult();
             if (!response.IsSuccessStatusCode)
             { error = (int)response.StatusCode + " " + Encoding.UTF8.GetString(data); return null; }
             if (data.Length < 44 || Encoding.ASCII.GetString(data, 0, 4) != "RIFF")

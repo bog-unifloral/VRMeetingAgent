@@ -11,6 +11,10 @@
 //   PAUSE s label  a labelled silence. During blindspot / stall pauses the operator can press K:
 //                  Kit chimes (its bid), a colleague gives the go-ahead, and Kit says its line.
 //
+// {NAME} in a line is the participant's name (see ParticipantName: the operator enters it before the start).
+// Bridges pick an acknowledgment at random, never the same one twice in a row; after a long Alex turn
+// (longTurn seconds or more) they prefer the "ACK long" ones, which park the point and steer back.
+//
 // It reports who is speaking and when (CurrentSpeaker, events, Console, and a timeline at the end).
 // If Kit speaks during a pause (for example after push-to-talk), the colleagues wait for it to finish.
 
@@ -42,6 +46,8 @@ public class ColleaguePlayer : MonoBehaviour
     public float maxAlexTurn = 30f;
     [Tooltip("Gap between you finishing and the colleague's reply.")]
     public float replyGap = 0.6f;
+    [Tooltip("An Alex turn this long or longer gets a 'let's park that' acknowledgment.")]
+    public float longTurn = 6f;
 
     [Header("Wizard of Oz")]
     [Tooltip("Seconds between Kit's chime and the colleague's go-ahead.")]
@@ -76,6 +82,16 @@ public class ColleaguePlayer : MonoBehaviour
     bool kitSpoke;        // Kit spoke since the last unconditional colleague line
     bool alexSpoke;       // Alex spoke in the last slot (for bridges)
     Turn kitTurn;
+    float lastAlexTurn;   // seconds Alex spoke in the last slot
+    MeetingScript.Line lastAck;
+    ParticipantName names;
+
+    void Awake()
+    {
+        names = GetComponent<ParticipantName>();
+        if (names == null) names = gameObject.AddComponent<ParticipantName>();
+        names.script = script;
+    }
 
     void OnEnable()
     {
@@ -109,7 +125,8 @@ public class ColleaguePlayer : MonoBehaviour
     void Update()
     {
         bool pressed = StartButtonHeld();
-        if (pressed && !wasStartPressed) { if (IsRunning) StopMeeting(); else StartMeeting(); }
+        // OperatorTyping: Enter typed in the name panel does not start the meeting.
+        if (pressed && !wasStartPressed && !ParticipantName.OperatorTyping) { if (IsRunning) StopMeeting(); else StartMeeting(); }
         wasStartPressed = pressed;
 
         if (mic != null)
@@ -140,6 +157,12 @@ public class ColleaguePlayer : MonoBehaviour
         timeline.Clear();
         kitSpoke = alexSpoke = false;
         IsRunning = true;
+        if (names.Preparing)
+        {
+            Debug.Log("[Meeting] Waiting for the named lines (" + names.Status + ")...");
+            while (names.Preparing) yield return null;
+        }
+        Debug.Log("[Meeting] Participant: " + names.DisplayName);
         startTime = Time.time + startDelay;
         Debug.Log("[Meeting] Starting in " + startDelay + " s.");
         yield return new WaitForSeconds(startDelay);
@@ -169,18 +192,19 @@ public class ColleaguePlayer : MonoBehaviour
             else yield return WaitGap(line);
 
             if (labelled && !ConditionMet(line)) continue;
-            if (line.clip == null) { Debug.LogWarning("[Meeting] Row " + (i + 1) + " has no audio. Generate the lines."); continue; }
+            var clip = names.ClipFor(line);
+            if (clip == null) { Debug.LogWarning("[Meeting] Row " + (i + 1) + " has no audio. Start Speaches so the voices generate."); continue; }
 
             if (line.bridge && alexSpoke)
             {
-                var ack = RandomOf(script.acks, line.speaker);
-                if (ack != null) { yield return PlayClip(-1, line.speaker, ack.clip, ack.text, "bridge"); yield return new WaitForSeconds(0.2f); }
+                var ack = PickAck(line.speaker);
+                if (ack != null) { yield return PlayClip(-1, line.speaker, names.ClipFor(ack), names.Fill(ack.text), "bridge"); yield return new WaitForSeconds(0.2f); }
             }
 
             string note = "";
             if (agent != null && agent.IsSpeaking && !agent.IsTalking) note = "started during Kit's cue";
             if (agent != null && agent.IsTalking && line.bargeAfter >= 0f) { agent.Stop(); note = "barged in on Kit"; }
-            yield return PlayClip(i, line.speaker, line.clip, line.text, note);
+            yield return PlayClip(i, line.speaker, clip, names.Fill(line.text), note);
 
             if (string.IsNullOrEmpty(line.condition)) kitSpoke = false;
             alexSpoke = false;
@@ -263,7 +287,8 @@ public class ColleaguePlayer : MonoBehaviour
         alexSpoke = false;
         float wait = line.wait > 0f ? line.wait : (optional ? 2f : 3f);
         bool prompted = false;
-        Debug.Log("[Meeting] " + Stamp(MeetingTime) + "-- Alex's turn" + (optional ? " (optional)" : "") + " --");
+        lastAlexTurn = 0f;
+        Debug.Log("[Meeting] " + Stamp(MeetingTime) + "-- " + names.DisplayName + "'s turn" + (optional ? " (optional)" : "") + " --");
 
         while (true)
         {
@@ -279,15 +304,17 @@ public class ColleaguePlayer : MonoBehaviour
                 turn.end = MeetingTime;
                 timeline.Add(turn);
                 alexSpoke = true;
-                Debug.Log("[Meeting] " + Stamp(turn.end) + "Alex finished (" + (turn.end - turn.start).ToString("0.0") + " s)");
+                lastAlexTurn = turn.end - turn.start;
+                Debug.Log("[Meeting] " + Stamp(turn.end) + names.DisplayName + " finished (" + (turn.end - turn.start).ToString("0.0") + " s)");
                 yield return new WaitForSeconds(replyGap);
                 break;
             }
 
-            if (!optional && !prompted && line.promptClip != null)
+            var promptClip = names.PromptFor(line);
+            if (!optional && !prompted && promptClip != null)
             {
                 prompted = true;
-                yield return PlayClip(-1, line.promptSpeaker, line.promptClip, line.promptText, "prompting Alex");
+                yield return PlayClip(-1, line.promptSpeaker, promptClip, names.Fill(line.promptText), "prompting Alex");
                 continue;
             }
             break;
@@ -300,14 +327,14 @@ public class ColleaguePlayer : MonoBehaviour
     IEnumerator KitBid(string label)
     {
         var kit = script.KitLine(label);
-        if (agent == null || kit == null || kit.clip == null) yield break;
+        if (agent == null || kit == null || names.ClipFor(kit) == null) yield break;
         Debug.Log("[Meeting] " + Stamp(MeetingTime) + "Kit bids for the floor (" + label + ")");
         yield return agent.Bid();
         yield return new WaitForSeconds(bidToGoAhead);
         var go = RandomOf(script.goAheads, "B") ?? RandomOf(script.goAheads, "A");
-        if (go != null) yield return PlayClip(-1, go.speaker, go.clip, go.text, "go-ahead");
+        if (go != null) yield return PlayClip(-1, go.speaker, names.ClipFor(go), names.Fill(go.text), "go-ahead");
         yield return new WaitForSeconds(0.25f);
-        yield return agent.Speak(kit.clip);
+        yield return agent.Speak(names.ClipFor(kit));
         kitSpoke = true;
     }
 
@@ -316,13 +343,13 @@ public class ColleaguePlayer : MonoBehaviour
     IEnumerator KitSays(string label)
     {
         var kit = script.KitLine(label);
-        if (agent == null || kit == null || kit.clip == null)
+        if (agent == null || kit == null || names.ClipFor(kit) == null)
         {
             Debug.LogWarning("[Meeting] No Kit line '" + label + "' or no agent.");
             yield break;
         }
         yield return new WaitForSeconds(0.5f);
-        StartCoroutine(agent.Say(kit.clip));
+        StartCoroutine(agent.Say(names.ClipFor(kit)));
         kitSpoke = true;
         float limit = Time.time + 3f;
         while (!agent.IsTalking && Time.time < limit) yield return null;
@@ -366,7 +393,8 @@ public class ColleaguePlayer : MonoBehaviour
         float lastEnd = 0, silence = 0, longest = 0;
         foreach (var t in timeline)
         {
-            string who = t.speaker == "A" || t.speaker == "B" ? script.NameOf(t.speaker) : t.speaker;
+            string who = t.speaker == "A" || t.speaker == "B" ? script.NameOf(t.speaker)
+                       : t.speaker == "Alex" ? names.DisplayName : t.speaker;
             sb.AppendFormat("  {0,6:0.0} - {1,6:0.0}  {2,-7} {3}{4}\n", t.start, t.end, who,
                 Shorten(t.text), t.note.Length > 0 ? "  [" + t.note + "]" : "");
             talk[who] = (talk.TryGetValue(who, out var v) ? v : 0f) + (t.end - t.start);
@@ -381,6 +409,18 @@ public class ColleaguePlayer : MonoBehaviour
     }
 
     // ---------- helpers ----------
+    // A random acknowledgment for the speaker, not the one used last. After a long Alex turn,
+    // the "ACK long" ones (park the point, steer back) are preferred; otherwise the short ones.
+    MeetingScript.Line PickAck(string speaker)
+    {
+        bool wantLong = lastAlexTurn >= longTurn;
+        var options = script.acks.FindAll(l => l.speaker == speaker && l.clip != null && l.longTurn == wantLong && l != lastAck);
+        if (options.Count == 0) options = script.acks.FindAll(l => l.speaker == speaker && l.clip != null && l != lastAck);
+        if (options.Count == 0) return null;
+        lastAck = options[UnityEngine.Random.Range(0, options.Count)];
+        return lastAck;
+    }
+
     static MeetingScript.Line RandomOf(List<MeetingScript.Line> list, string speaker)
     {
         var options = list.FindAll(l => l.speaker == speaker && l.clip != null);
@@ -413,7 +453,7 @@ public class ColleaguePlayer : MonoBehaviour
 #else
         pressed = Input.GetKey(KeyCode.K);
 #endif
-        bool down = pressed && !wasKitPressed;
+        bool down = pressed && !wasKitPressed && !ParticipantName.OperatorTyping;
         wasKitPressed = pressed;
         return down;
     }

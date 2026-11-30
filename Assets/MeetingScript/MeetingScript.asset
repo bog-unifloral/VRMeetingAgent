@@ -1,0 +1,841 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3a270247e2a13e469d65437fb58b7a2, type: 3}
+  m_Name: MeetingScript
+  m_EditorClassIdentifier: Assembly-CSharp::MeetingScript
+  source: {fileID: 4900000, guid: 9494a1eb875bb1b49906ab9b0ec9603d, type: 3}
+  sourceHash: 13d6c30dd926a143
+  nameA: Jordan
+  nameB: Maya
+  voiceA: am_michael
+  voiceB: bf_emma
+  voiceKit: af_heart
+  lines:
+  - kind: line
+    speaker: A
+    gapBefore: 0
+    pauseLabel: 
+    text: Hey {NAME}, glad you could make it.
+    clip: {fileID: 8300000, guid: 2cfe07cf2e647ec4785f1775f172985e, type: 3}
+    scene: 1 Scope for weeks one and two
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Hi {NAME}! We were just getting started.
+    clip: {fileID: 8300000, guid: 3cd0f404a0ba50647a02af253e7bbb09, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: alex?
+    speaker: 
+    gapBefore: 0.5
+    pauseLabel: 
+    text: 
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 2
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Okay, the board is up. I think weeks one and two are login, the appointment view, and secure messaging.
+    clip: {fileID: 8300000, guid: 5731c7ee02d98e3498fbdab5603d70dc, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Messaging that early worries me. The nurses we interviewed said the inbox is the part they hate most, so I think we need more research first.
+    clip: {fileID: 8300000, guid: 2b3d64f59edd9f74dbffe478e1da4b80, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: alex
+    speaker: 
+    gapBefore: 0.5
+    pauseLabel: 
+    text: 
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 3
+    promptSpeaker: A
+    promptText: '{NAME}, what do you think?'
+    promptClip: {fileID: 8300000, guid: 20faf01990af535438bc1abf6ee9f452, type: 3}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0.5
+    pauseLabel: 
+    text: So, a basic version of messaging. I can have the backend for it in a week.
+    clip: {fileID: 8300000, guid: db8289014ba28bf4cb8dc8a56768e81b, type: 3}
+    scene: 
+    condition: 
+    bridge: 1
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Fine, but then I want the usability test in week three, not week four.
+    clip: {fileID: 8300000, guid: d28a1cd642da803488b0dad137891cf0, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Deal. So weeks one and two have three big features.
+    clip: {fileID: 8300000, guid: bfd5c4efe2c8b9b4e80bf781e1ce0874, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: alex?
+    speaker: 
+    gapBefore: 0.5
+    pauseLabel: 
+    text: 
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 2
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 1.5
+    pauseLabel: 
+    text: Patients told us they check the portal five times a day for lab results. A push notification would save them that.
+    clip: {fileID: 8300000, guid: 67ad42e8ae911ed4aa41a8e43edafb71, type: 3}
+    scene: 2 Lab result alerts
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Easy. The notification can say the test name and the value, like A one C, seven point two.
+    clip: {fileID: 8300000, guid: ed5494835e98e1240a9d1e6625271701, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: alex
+    speaker: 
+    gapBefore: 0.5
+    pauseLabel: 
+    text: 
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 3
+    promptSpeaker: B
+    promptText: Any thoughts, {NAME}?
+    promptClip: {fileID: 8300000, guid: 121ba54c048264d4b8a09f2b6bcb6e6f, type: 3}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: It fits the low-effort goal. Let's put it in week three.
+    clip: {fileID: 8300000, guid: 990a0da9edcd781419f59b72f9f08ae6, type: 3}
+    scene: 
+    condition: 
+    bridge: 1
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 4
+    pauseLabel: blindspot
+    text: Right, lock screens. Okay, a generic alert, then.
+    clip: {fileID: 8300000, guid: c4df9f144ba2ffb4785f430fa30c70de, type: 3}
+    scene: 
+    condition: kit
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Okay, week three it is.
+    clip: {fileID: 8300000, guid: 9fce5da3c497444428c481b3c9bfd55a, type: 3}
+    scene: 
+    condition: nokit
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: alex?
+    speaker: 
+    gapBefore: 0.5
+    pauseLabel: 
+    text: 
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 2
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 1.5
+    pauseLabel: 
+    text: For the usability test, we should use that standard ten-question survey. The one with the score out of a hundred.
+    clip: {fileID: 8300000, guid: 033268c0ea3d2e34e86f41f2221ca7ee, type: 3}
+    scene: 3 Usability pass mark
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Yeah, the... the S-something. And there's an average we have to beat.
+    clip: {fileID: 8300000, guid: 8c2ddd75fd602dc4596e6b11b32f5494, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: alex
+    speaker: 
+    gapBefore: 0.5
+    pauseLabel: 
+    text: 
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 3
+    promptSpeaker: A
+    promptText: '{NAME}, do you remember what it''s called?'
+    promptClip: {fileID: 8300000, guid: 863b3c4d006c309428701b0190b02b1f, type: 3}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 4
+    pauseLabel: stall
+    text: Yes, S U S. So we pass at sixty-eight or above.
+    clip: {fileID: 8300000, guid: 08952f561f1dac04a8c52ee4a72d2669, type: 3}
+    scene: 
+    condition: kit
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Oh, it's the System Usability Scale. I'll look up the average later.
+    clip: {fileID: 8300000, guid: 22f2a9e6d04d57e4092819c09c57892c, type: 3}
+    scene: 
+    condition: nokit
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: I'd aim higher than the average though, since the nurses are a harder crowd.
+    clip: {fileID: 8300000, guid: 0803a0b20f1be6c4b86c348470369d28, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: alex?
+    speaker: 
+    gapBefore: 0.5
+    pauseLabel: 
+    text: 
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 2
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 1.5
+    pauseLabel: 
+    text: For the appointment view, I still need to know where the data comes from.
+    clip: {fileID: 8300000, guid: 1f1159cb9fd5d9f40bffbe6b83a9d6c0, type: 3}
+    scene: 4 Where the data comes from
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Kit, how do portals usually pull appointments out of the EHR?
+    clip: {fileID: 8300000, guid: e20a178c2f9c7464b8e71fff593c0469, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: kit
+    speaker: 
+    gapBefore: 0.5
+    pauseLabel: 
+    text: 
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: invoked
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Oh, FHIR, right! The Epic sandbox has test patients for that.
+    clip: {fileID: 8300000, guid: b8be5f91ea515d840a4c29cb7d15a2cc, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: 2.6
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Then let's use the sandbox, so we never touch real patient data. {NAME}, does that work for you?
+    clip: {fileID: 8300000, guid: ab1599a178fc3be468aa763084e2fd7b, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: alex
+    speaker: 
+    gapBefore: 0.5
+    pauseLabel: 
+    text: 
+    clip: {fileID: 0}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 4
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0.5
+    pauseLabel: 
+    text: I'll set up the sandbox in week one.
+    clip: {fileID: 8300000, guid: 83603b2fe8cce7547b8304cb06efd1c6, type: 3}
+    scene: 
+    condition: 
+    bridge: 1
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0.5
+    pauseLabel: 
+    text: Good. Same time next week? Thanks, {NAME}.
+    clip: {fileID: 8300000, guid: 58fe9177f5e6a5243b2d243199875330, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  acks:
+  - kind: line
+    speaker: A
+    gapBefore: 0
+    pauseLabel: 
+    text: Yeah, fair.
+    clip: {fileID: 8300000, guid: 335ac5a162670c941bb9723e03dd80f4, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0
+    pauseLabel: 
+    text: Right, okay.
+    clip: {fileID: 8300000, guid: 168bf6b12fc929d44a7db98c405f9a55, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0
+    pauseLabel: 
+    text: Good point, {NAME}.
+    clip: {fileID: 8300000, guid: 1eeee716e264f4b4994162e03aa2fd0b, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0
+    pauseLabel: 
+    text: Hmm, okay.
+    clip: {fileID: 8300000, guid: cdb4d5029393bf74690d214980ab5580, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0
+    pauseLabel: 
+    text: Mm, that's fair.
+    clip: {fileID: 8300000, guid: 15549a91a9129a643b646d89727c7bba, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0
+    pauseLabel: 
+    text: True.
+    clip: {fileID: 8300000, guid: 2cd7e46cfdc74af43967b1cf4ecb2ccc, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0
+    pauseLabel: 
+    text: Okay, noted.
+    clip: {fileID: 8300000, guid: 701cd518c1885904ba2d862b4c02d63d, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: B
+    gapBefore: 0
+    pauseLabel: 
+    text: Thanks, {NAME}.
+    clip: {fileID: 8300000, guid: 303a1da909dd7b141925f087e5c38724, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0
+    pauseLabel: 
+    text: Good thought. Let's park that for now and come back to it.
+    clip: {fileID: 8300000, guid: 3108749eed3182a4f858e4fb97371c3e, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 1
+  - kind: line
+    speaker: A
+    gapBefore: 0
+    pauseLabel: 
+    text: Hmm, let me write that down so we don't lose it.
+    clip: {fileID: 8300000, guid: fc38be91be1c49348b7c8a29647cc476, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 1
+  - kind: line
+    speaker: A
+    gapBefore: 0
+    pauseLabel: 
+    text: Fair, but let's finish this part first.
+    clip: {fileID: 8300000, guid: 103dd9b2381048148a6ac0458b39645e, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 1
+  - kind: line
+    speaker: B
+    gapBefore: 0
+    pauseLabel: 
+    text: That's worth a look. Let's add it to the parking lot.
+    clip: {fileID: 8300000, guid: 5547357b7e8113249867b9dc846621f9, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 1
+  - kind: line
+    speaker: B
+    gapBefore: 0
+    pauseLabel: 
+    text: Okay, I hear you. Let's come back to that one.
+    clip: {fileID: 8300000, guid: e3cfd2d7f9a44754d9ff0451f48d5fc7, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 1
+  - kind: line
+    speaker: B
+    gapBefore: 0
+    pauseLabel: 
+    text: Noted, {NAME}. Let's keep moving for now.
+    clip: {fileID: 8300000, guid: 6263aa3e1ad237d4d98449b09f55ca7f, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 1
+  goAheads:
+  - kind: line
+    speaker: B
+    gapBefore: 0
+    pauseLabel: 
+    text: Go ahead, Kit.
+    clip: {fileID: 8300000, guid: 3047db47e4670c544be752e8ab1012c4, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  - kind: line
+    speaker: A
+    gapBefore: 0
+    pauseLabel: 
+    text: Kit?
+    clip: {fileID: 8300000, guid: a8eceb9c94c1c51429a11890fa93dc11, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: 
+    longTurn: 0
+  kitLines:
+  - kind: kit
+    speaker: KIT
+    gapBefore: 0
+    pauseLabel: 
+    text: Test names and values in a push notification show on a locked phone screen, and that exposes protected health information. A generic new result alert, with the details behind the login, avoids that.
+    clip: {fileID: 8300000, guid: 600ecc10959479541ab44f0ac68abb41, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: blindspot
+    longTurn: 0
+  - kind: kit
+    speaker: KIT
+    gapBefore: 0
+    pauseLabel: 
+    text: That is the System Usability Scale, S U S, and the average score is sixty-eight.
+    clip: {fileID: 8300000, guid: 0d4d8babb3bf4c54ba20a4294788b400, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: stall
+    longTurn: 0
+  - kind: kit
+    speaker: KIT
+    gapBefore: 0
+    pauseLabel: 
+    text: Most EHRs expose appointments through a FHIR API, with the Appointment resource, and for a student project you can use a vendor sandbox with test patients.
+    clip: {fileID: 8300000, guid: 6e206e6940ebf1e448b8071dbd1107d8, type: 3}
+    scene: 
+    condition: 
+    bridge: 0
+    bargeAfter: -1
+    wait: 0
+    promptSpeaker: 
+    promptText: 
+    promptClip: {fileID: 0}
+    label: invoked
+    longTurn: 0

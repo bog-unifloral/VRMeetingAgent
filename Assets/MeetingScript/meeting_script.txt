@@ -1,6 +1,8 @@
 # EHR Patient Portal capstone meeting: mock for the Mousas demo.
-# Jordan (A) and Maya (B) are scripted; you are Alex and have no lines. Kit is the helper on the table.
-# Edit this file, then run  VR Meeting > Generate Colleague Lines  (Speaches must be running).
+# Jordan (A) and Maya (B) are scripted; the participant (role "Alex") has no lines. Kit is the helper on the table.
+# Save this file and Unity regenerates the voices by itself (Speaches must be running).
+# {NAME} is the participant's name. The operator enters it in the panel at the top left of the Game view
+# before the start; the lines with {NAME} are then spoken again with that name. Without a name: "Alex".
 #
 # Rows
 #   VOICE A am_michael        Kokoro voice for A, B or KIT
@@ -15,7 +17,8 @@
 #   IF-NO-KIT A: text         only if Kit did not speak
 #   KIT-SAYS invoked          Kit says its "invoked" line now (cue, then speech)
 #   BARGE 2.6 A: text         starts 2.6 s after Kit starts speaking and cuts Kit off
-#   ACK A: text               acknowledgments used by bridge lines (one is picked at random)
+#   ACK A: text               acknowledgments used by bridge lines (one is picked at random, no repeats)
+#   ACK long A: text          used instead after a long Alex turn (6 s or more): parks the point, steers back
 #   GOAHEAD B: text           what a colleague says to give Kit the floor after its chime
 #   KIT label: text           Kit's prepared line for a label
 
@@ -27,10 +30,18 @@ NAME B Maya
 
 ACK A: Yeah, fair.
 ACK A: Right, okay.
-ACK A: Good point.
+ACK A: Good point, {NAME}.
+ACK A: Hmm, okay.
 ACK B: Mm, that's fair.
 ACK B: True.
 ACK B: Okay, noted.
+ACK B: Thanks, {NAME}.
+ACK long A: Good thought. Let's park that for now and come back to it.
+ACK long A: Hmm, let me write that down so we don't lose it.
+ACK long A: Fair, but let's finish this part first.
+ACK long B: That's worth a look. Let's add it to the parking lot.
+ACK long B: Okay, I hear you. Let's come back to that one.
+ACK long B: Noted, {NAME}. Let's keep moving for now.
 
 GOAHEAD B: Go ahead, Kit.
 GOAHEAD A: Kit?
@@ -40,9 +51,12 @@ KIT stall: That is the System Usability Scale, S U S, and the average score is s
 KIT invoked: Most EHRs expose appointments through a FHIR API, with the Appointment resource, and for a student project you can use a vendor sandbox with test patients.
 
 SCENE 1 Scope for weeks one and two
+A: Hey {NAME}, glad you could make it.
+B: Hi {NAME}! We were just getting started.
+ALEX? 2
 A: Okay, the board is up. I think weeks one and two are login, the appointment view, and secure messaging.
 B: Messaging that early worries me. The nurses we interviewed said the inbox is the part they hate most, so I think we need more research first.
-ALEX 3 A: Alex, what do you think?
+ALEX 3 A: {NAME}, what do you think?
 A~: So, a basic version of messaging. I can have the backend for it in a week.
 B: Fine, but then I want the usability test in week three, not week four.
 A: Deal. So weeks one and two have three big features.
@@ -52,7 +66,7 @@ SCENE 2 Lab result alerts
 PAUSE 1.5
 B: Patients told us they check the portal five times a day for lab results. A push notification would save them that.
 A: Easy. The notification can say the test name and the value, like A one C, seven point two.
-ALEX 3
+ALEX 3 B: Any thoughts, {NAME}?
 B~: It fits the low-effort goal. Let's put it in week three.
 PAUSE 4 blindspot
 IF-KIT A: Right, lock screens. Okay, a generic alert, then.
@@ -63,7 +77,7 @@ SCENE 3 Usability pass mark
 PAUSE 1.5
 B: For the usability test, we should use that standard ten-question survey. The one with the score out of a hundred.
 A: Yeah, the... the S-something. And there's an average we have to beat.
-ALEX 3
+ALEX 3 A: {NAME}, do you remember what it's called?
 PAUSE 4 stall
 IF-KIT A: Yes, S U S. So we pass at sixty-eight or above.
 IF-NO-KIT B: Oh, it's the System Usability Scale. I'll look up the average later.
@@ -76,7 +90,7 @@ A: For the appointment view, I still need to know where the data comes from.
 B: Kit, how do portals usually pull appointments out of the EHR?
 KIT-SAYS invoked
 BARGE 2.6 A: Oh, FHIR, right! The Epic sandbox has test patients for that.
-B: Then let's use the sandbox, so we never touch real patient data. Alex, does that work for you?
+B: Then let's use the sandbox, so we never touch real patient data. {NAME}, does that work for you?
 ALEX 4
 A~: I'll set up the sandbox in week one.
-B: Good. Same time next week?
+B: Good. Same time next week? Thanks, {NAME}.

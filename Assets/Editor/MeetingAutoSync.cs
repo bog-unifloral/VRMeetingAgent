@@ -95,7 +95,8 @@ public static class MeetingAutoSync
             else
             {
                 if (!warnedSpeaches || force)
-                    Debug.LogWarning("[AutoSync] meeting_script.txt changed but Speaches is not running. " +
+                    Debug.LogWarning("[AutoSync] meeting_script.txt changed but Speaches is not reachable (" +
+                                     MeetingScriptTools.LastPingError + "). " +
                                      "Start D:\\AI\\start-speaches.ps1; the voices generate automatically (checking every 30 s).");
                 warnedSpeaches = true;
                 RetryIn(30);

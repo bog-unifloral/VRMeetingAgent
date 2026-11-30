@@ -19,11 +19,11 @@ using UnityEngine.Networking;
 public class OpenAIClient : MonoBehaviour
 {
     [Header("1. Speech to text (Speaches)")]
-    public string sttBaseUrl = "http://localhost:8000/v1/";
+    public string sttBaseUrl = "http://127.0.0.1:8000/v1/";
     public string sttModel = "Systran/faster-distil-whisper-small.en";
 
     [Header("2. Reply (Ollama)")]
-    public string llmBaseUrl = "http://localhost:11434/";
+    public string llmBaseUrl = "http://127.0.0.1:11434/";
     public string llmModel = "gemma4:e2b";
     [Tooltip("Keep thinking off: it adds seconds of hidden reasoning before every reply.")]
     public bool llmThink = false;
@@ -31,13 +31,24 @@ public class OpenAIClient : MonoBehaviour
     public string llmKeepAlive = "30m";
 
     [Header("3. Text to speech (Speaches)")]
-    public string ttsBaseUrl = "http://localhost:8000/v1/";
+    public string ttsBaseUrl = "http://127.0.0.1:8000/v1/";
     public string ttsModel = "speaches-ai/Kokoro-82M-v1.0-ONNX";
     public string ttsVoice = "af_heart";
     [Range(0.5f, 2f)] public float ttsSpeed = 1f;
 
     // Speaches does not check keys, but OpenAI-style clients send one, so we send a placeholder.
     const string PlaceholderKey = "local";
+
+    // "localhost" on Windows tries IPv6 (::1) first. Speaches and Ollama listen on IPv4 only, so each
+    // request would stall about 2 s before it falls back. Use 127.0.0.1 directly.
+    void Awake()
+    {
+        sttBaseUrl = Ipv4(sttBaseUrl);
+        llmBaseUrl = Ipv4(llmBaseUrl);
+        ttsBaseUrl = Ipv4(ttsBaseUrl);
+    }
+
+    static string Ipv4(string url) => string.IsNullOrEmpty(url) ? url : url.Replace("://localhost:", "://127.0.0.1:");
 
     // ---------- 1. Speech to text ----------
     public IEnumerator Transcribe(byte[] wav, Action<string> onDone, Action<string> onError)
@@ -82,11 +93,12 @@ public class OpenAIClient : MonoBehaviour
     }
 
     // ---------- 3. Text to speech ----------
-    public IEnumerator Speak(string text, Action<AudioClip> onDone, Action<string> onError)
+    // voice: a Kokoro voice name; leave empty for Kit's voice (ttsVoice).
+    public IEnumerator Speak(string text, Action<AudioClip> onDone, Action<string> onError, string voice = null)
     {
         var body = new SpeechRequest
         {
-            model = ttsModel, voice = ttsVoice, input = text,
+            model = ttsModel, voice = string.IsNullOrEmpty(voice) ? ttsVoice : voice, input = text,
             response_format = "wav", speed = ttsSpeed
         };
 
