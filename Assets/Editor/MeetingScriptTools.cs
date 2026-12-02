@@ -401,7 +401,7 @@ public static class MeetingScriptTools
         Debug.Log("[MeetingScript] ColleaguePlayer is on the \"Meeting\" object. Save the scene to keep it.");
     }
 
-    // Also called by MeetingRoomBuilder.
+    // Adds the ColleaguePlayer to the open scene, or updates the one already there.
     public static ColleaguePlayer AddPlayer(AudioSource headA, AudioSource headB, AgentVoice agent)
     {
         var existing = UnityEngine.Object.FindFirstObjectByType<ColleaguePlayer>();

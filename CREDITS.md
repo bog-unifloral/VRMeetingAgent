@@ -2,6 +2,10 @@
 
 This project uses the third-party assets and software below. The 3D models with a CC BY 4.0 license require this attribution.
 
+## A note on licenses
+
+The Renderpeople characters and the Adobe Mixamo animations below are in this repository only so that the prototype runs as-is. Their licenses may not allow redistribution of the raw files. If you reuse this project, download them from Renderpeople and Mixamo under your own account. If you are a rights holder and want a file removed, open an issue.
+
 ## 3D models (CC BY 4.0)
 
 License: https://creativecommons.org/licenses/by/4.0/. The models are used as downloaded, except for scale and placement in the scene.

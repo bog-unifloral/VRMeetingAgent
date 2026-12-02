@@ -155,7 +155,7 @@ public static class MeetingAutoSync
         catch (System.Exception e) { Debug.LogWarning("[AutoSync] Could not start Speaches: " + e.Message); }
     }
 
-    // When Unity starts, show the meeting scene instead of whatever was open last (often the template's SampleScene).
+    // When Unity starts, show the meeting scene instead of whatever was open last.
     static void OpenMeetingOncePerSession()
     {
         const string key = "VRMeeting.OpenedOnStart";
