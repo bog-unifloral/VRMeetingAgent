@@ -5,6 +5,8 @@
 //   - About a second after Play starts, the XR Origin is shifted so your eyes sit in the avatar's head.
 //     Press C, or click the right thumbstick, to line up again after you move in your chair.
 // Hand offsets differ per model: tune them in the Inspector during Play, then copy them back.
+// showBody off (MeetingConfig.showSelfBody): the body is not drawn and the controllers show instead.
+// The view still lines up at the avatar's seated eye height.
 
 using UnityEngine;
 using UnityEngine.XR;
@@ -31,6 +33,9 @@ public class SelfAvatar : MonoBehaviour
     public Vector3 eyeOffset = new Vector3(0f, 0.08f, 0.09f);
     public float calibrateDelay = 1f;
 
+    [Tooltip("Draw the body. Off: only the controllers show.")]
+    public bool showBody = true;
+
     [Header("Controllers")]
     [Tooltip("Hide the controller models so they do not poke through your hands. Pointer rays stay.")]
     public bool hideControllerModels = true;
@@ -46,6 +51,12 @@ public class SelfAvatar : MonoBehaviour
         headBone = anim.GetBoneTransform(HumanBodyBones.Head);
         if (headBone != null) headScale = headBone.localScale;
         if (hmd == null && Camera.main != null) hmd = Camera.main.transform;
+        if (!showBody)
+        {
+            foreach (var r in GetComponentsInChildren<Renderer>(true)) r.enabled = false;
+            hideControllerModels = false;
+            handWeight = 0f;
+        }
         Invoke(nameof(Calibrate), calibrateDelay);
     }
 
@@ -99,7 +110,7 @@ public class SelfAvatar : MonoBehaviour
 
     void LateUpdate()
     {
-        if (headBone != null) headBone.localScale = hideHead ? Vector3.one * 0.001f : headScale;
+        if (headBone != null && showBody) headBone.localScale = hideHead ? Vector3.one * 0.001f : headScale;
     }
 
     static void HideModels(Transform controller)

@@ -355,11 +355,18 @@ public class ColleaguePlayer : MonoBehaviour
     }
 
     // An ordinary gap. If Kit speaks in it (push-to-talk), the colleagues wait for Kit to finish.
+    // If the participant starts talking, the colleagues let them finish and acknowledge them first.
     IEnumerator WaitGap(float seconds)
     {
         float waited = 0f;
-        while (waited < seconds && !(agent != null && agent.IsSpeaking)) { waited += Time.deltaTime; yield return null; }
+        while (waited < seconds && !(agent != null && agent.IsSpeaking))
+        {
+            if (mic != null && mic.IsSpeaking) { yield return ParticipantFloor("between lines"); ackNext = true; yield break; }
+            waited += Time.deltaTime;
+            yield return null;
+        }
         yield return WaitForKit();
+        if (mic != null && mic.IsSpeaking) { yield return ParticipantFloor("between lines"); ackNext = true; }
     }
 
     IEnumerator WaitForKit()

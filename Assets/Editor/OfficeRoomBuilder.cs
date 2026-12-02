@@ -296,7 +296,8 @@ public static class OfficeRoomBuilder
         self.rightRotationOffset = cfg.rightHandRotationOffset;
         self.handPositionOffset = cfg.handPositionOffset;
         self.eyeOffset = cfg.eyeOffset;
-        self.hideControllerModels = cfg.hideControllerModels;
+        self.showBody = cfg.showSelfBody;
+        self.hideControllerModels = cfg.hideControllerModels && cfg.showSelfBody;
         if (origin != null)
         {
             self.xrOrigin = origin.transform;

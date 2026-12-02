@@ -1,6 +1,8 @@
 # EHR Patient Portal capstone meeting: mock for the Mousas demo.
 # Jordan (A) and Maya (B) are scripted; the participant (role "Alex") has no lines. Kit is the helper on the table.
 # Save this file and Unity regenerates the voices by itself (Speaches must be running).
+# Colleague lines carry small hesitations ("um", "so...", restarts) so the voices sound less read-out.
+# Kit's lines stay clean on purpose: Kit is the AI.
 # {NAME} is the participant's name. The operator enters it in the panel at the top left of the Game view
 # before the start; the lines with {NAME} are then spoken again with that name. Without a name: "Alex".
 #
@@ -69,36 +71,36 @@ SCENE 1 Scope for weeks one and two
 A: Hey {NAME}, glad you could make it.
 B: Hi {NAME}! We were just getting started.
 ALEX? 2
-A: Okay, the board is up. I think weeks one and two are login, the appointment view, and secure messaging.
+A: Okay, so, the board is up. I think weeks one and two are... login, the appointment view, and, um, secure messaging.
 BOARD Weeks 1-2: Login
 BOARD Weeks 1-2: Appointment view
-B: Messaging that early worries me. The nurses we interviewed said the inbox is the part they hate most, so I think we need more research first.
+B: Hmm. Messaging that early kind of worries me. The nurses we interviewed said the inbox is, like, the part they hate most, so I think we need more research first.
 ALEX 3 A: {NAME}, what do you think?
-A~: So, a basic version of messaging. I can have the backend for it in a week.
+A~: Okay, so... a basic version of messaging, then. I can have the backend for it in, uh, a week.
 BOARD Weeks 1-2: Secure messaging | basic version first
-B: Fine, but then I want the usability test in week three, not week four.
+B: Fine, but, um, then I want the usability test in week three, not week four.
 BOARD Week 3: Usability test | ten-question survey
-A: Deal. So weeks one and two have three big features.
+A: Deal. So weeks one and two have, what, three big features.
 ALEX? 2
 
 SCENE 2 Lab result alerts
 PAUSE 1.5
-B: Patients told us they check the portal five times a day for lab results. A push notification would save them that.
+B: So, patients told us they check the portal, like, five times a day for lab results. A push notification would save them that.
 BOARD To decide: Lab result alerts | push notification
-A: Easy. The notification can say the test name and the value, like A one C, seven point two.
+A: Oh, easy. The notification can just say the test name and the value, like, um, A one C, seven point two.
 BOARD To decide: Lab result alerts | push shows the test name and value
 ALEX 3 B: Any thoughts, {NAME}?
-B~: It fits the low-effort goal. Let's put it in week three.
+B~: Yeah, it fits the low-effort goal. Let's, uh, put it in week three.
 PAUSE 4 blindspot
 IF-KIT A: Right, lock screens. Okay, a generic alert, then.
-IF-NO-KIT A: Okay, week three it is.
+IF-NO-KIT A: Okay. Week three it is, then.
 IF-KIT BOARD Week 3: Lab result alerts | generic alert, details behind the login
 IF-NO-KIT BOARD Week 3: Lab result alerts | push shows the test name and value
 ALEX? 2
 
 SCENE 3 Usability pass mark
 PAUSE 1.5
-B: For the usability test, we should use that standard ten-question survey. The one with the score out of a hundred.
+B: For the usability test, we should use that, um, standard ten-question survey. You know, the one with the score out of a hundred.
 A: Yeah, the... the S-something. And there's an average we have to beat.
 ALEX 3 A: {NAME}, do you remember what it's called?
 PAUSE 4 stall
@@ -106,23 +108,23 @@ IF-KIT A: Yes, S U S. So we pass at sixty-eight or above.
 IF-NO-KIT B: Oh, it's the System Usability Scale. I'll look up the average later.
 IF-KIT BOARD Week 3: Usability test | SUS, pass at 68 or above
 IF-NO-KIT BOARD Week 3: Usability test | System Usability Scale, pass mark not known yet
-B: I'd aim higher than the average though, since the nurses are a harder crowd.
+B: I'd aim, hmm, a bit higher than the average though, since the nurses are a harder crowd.
 ALEX? 2
 
 SCENE 4 Where the data comes from
 PAUSE 1.5
-A: For the appointment view, I still need to know where the data comes from.
+A: For the appointment view, I, uh, I still need to know where the data actually comes from.
 WITH-KIT B: Kit, how do portals usually pull appointments out of the EHR?
 WITH-KIT KIT-SAYS invoked
 WITH-KIT BARGE 2.6 A: Oh, FHIR, right! The Epic sandbox has test patients for that.
 WITH-KIT B: Then let's use the sandbox, so we never touch real patient data. {NAME}, does that work for you?
 NO-KIT B: Does anyone know how portals usually pull appointments out of the EHR?
 NO-KIT ALEX? 3
-NO-KIT A~: I think there's some kind of standard for it. I'll look it up after this.
+NO-KIT A~: I think there's some kind of, um, standard for it? I'll look it up after this.
 NO-KIT B: Whatever we use, let's test with fake patients, so we never touch real patient data. {NAME}, does that work for you?
 ALEX 4
 WITH-KIT A~: I'll set up the sandbox in week one.
 NO-KIT A~: I'll find out how the data gets in by week one.
 WITH-KIT BOARD Weeks 1-2: Appointment data | FHIR API, vendor sandbox with test patients
 NO-KIT BOARD Weeks 1-2: Appointment data | source not known yet, Jordan to find out
-B: Good. Same time next week? Thanks, {NAME}.
+B: Okay, good. Same time next week? Thanks, {NAME}.

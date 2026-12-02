@@ -38,6 +38,10 @@ public class PushToTalk : MonoBehaviour
     AudioClip recording;
     bool isRecording;
     bool busy;
+
+    // For Kit's light: listening while the trigger is held, thinking until Kit starts to answer.
+    public bool IsListening => isRecording;
+    public bool IsThinking => busy && !isRecording && !(agent != null && agent.IsSpeaking);
     bool wasPressed;
     long micStart;
     bool UseMonitor => mic != null && mic.Running;

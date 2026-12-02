@@ -8,6 +8,8 @@
 // are less likely to count as you.
 
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class MicMonitor : MonoBehaviour
@@ -39,6 +41,13 @@ public class MicMonitor : MonoBehaviour
     public event Action OnSpeechStart;
     public event Action OnSpeechEnd;
 
+    [Header("Calibration")]
+    [Tooltip("Threshold = room noise level x this. Lower catches quiet speech; higher ignores more noise.")]
+    public float calibrationFactor = 3f;
+    public float minThreshold = 0.006f;
+    public bool Calibrating { get; private set; }
+    public float NoiseLevel { get; private set; }
+
     AudioClip clip;
     int lastPos;
     long totalSamples;
@@ -52,6 +61,7 @@ public class MicMonitor : MonoBehaviour
         if (Microphone.devices.Length == 0) { Debug.LogWarning("[Mic] No microphone found."); return; }
         clip = Microphone.Start(Device, true, LoopSeconds, Rate);
         Debug.Log("[Mic] Listening on " + (Device ?? "the default microphone") + ".");
+        StartCoroutine(CalibrateOnStart());
     }
 
     void OnDisable()
@@ -99,6 +109,33 @@ public class MicMonitor : MonoBehaviour
                 OnSpeechEnd?.Invoke();
             }
         }
+    }
+
+    // Measures the room for a few seconds (everyone quiet) and sets the threshold above the noise.
+    public void Calibrate(float seconds = 3f)
+    {
+        if (clip != null && !Calibrating) StartCoroutine(CalibrateRoutine(seconds));
+    }
+
+    // At the start of Play: wait for the mic to settle, then calibrate once. Keep the room quiet for the first 4 s.
+    IEnumerator CalibrateOnStart()
+    {
+        yield return new WaitForSeconds(1f);
+        Calibrate();
+    }
+
+    IEnumerator CalibrateRoutine(float seconds)
+    {
+        Calibrating = true;
+        var levels = new List<float>();
+        float end = Time.time + seconds;
+        while (Time.time < end) { levels.Add(level); yield return null; }
+        levels.Sort();
+        NoiseLevel = levels.Count > 0 ? levels[(int)(levels.Count * 0.95f)] : 0f;   // loud end of the room noise
+        threshold = Mathf.Max(NoiseLevel * calibrationFactor, minThreshold);
+        Calibrating = false;
+        Debug.Log("[Mic] Calibrated: room noise " + NoiseLevel.ToString("0.0000") + ", threshold " + threshold.ToString("0.0000") +
+                  ". Copy it to micThreshold in MeetingConfig to keep it.");
     }
 
     // Audio recorded since the given sample position (from SamplePosition), at 16 kHz mono.

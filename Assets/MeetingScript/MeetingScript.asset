@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MeetingScript
   m_EditorClassIdentifier: Assembly-CSharp::MeetingScript
   source: {fileID: 4900000, guid: 9494a1eb875bb1b49906ab9b0ec9603d, type: 3}
-  sourceHash: 0d568164a5f80389
+  sourceHash: b93a590e29fb5332
   nameA: Jordan
   nameB: Maya
   voiceA: am_michael
@@ -81,8 +81,8 @@ MonoBehaviour:
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
-    text: Okay, the board is up. I think weeks one and two are login, the appointment view, and secure messaging.
-    clip: {fileID: 8300000, guid: 5731c7ee02d98e3498fbdab5603d70dc, type: 3}
+    text: Okay, so, the board is up. I think weeks one and two are... login, the appointment view, and, um, secure messaging.
+    clip: {fileID: 8300000, guid: 6b02d7cba205f88428b505aff29dfb9d, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -138,8 +138,8 @@ MonoBehaviour:
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
-    text: Messaging that early worries me. The nurses we interviewed said the inbox is the part they hate most, so I think we need more research first.
-    clip: {fileID: 8300000, guid: b364afd48ccd29147a232b81beb5ec98, type: 3}
+    text: Hmm. Messaging that early kind of worries me. The nurses we interviewed said the inbox is, like, the part they hate most, so I think we need more research first.
+    clip: {fileID: 8300000, guid: 59246e5dece8aae4a82ee7ce1b5ce063, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -176,8 +176,8 @@ MonoBehaviour:
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
-    text: So, a basic version of messaging. I can have the backend for it in a week.
-    clip: {fileID: 8300000, guid: c34bef387a66fa247a28cab79ce3a9e9, type: 3}
+    text: Okay, so... a basic version of messaging, then. I can have the backend for it in, uh, a week.
+    clip: {fileID: 8300000, guid: 6157f348bc9b27d46a4f1c79876c57ea, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -214,8 +214,8 @@ MonoBehaviour:
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
-    text: Fine, but then I want the usability test in week three, not week four.
-    clip: {fileID: 8300000, guid: 512071fc9d08a554894b60a9b2f74d37, type: 3}
+    text: Fine, but, um, then I want the usability test in week three, not week four.
+    clip: {fileID: 8300000, guid: 166217ccf11127047ab877dc93934e20, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -252,8 +252,8 @@ MonoBehaviour:
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
-    text: Deal. So weeks one and two have three big features.
-    clip: {fileID: 8300000, guid: a38f3c504f3eeb742a5708e8aa4d47ec, type: 3}
+    text: Deal. So weeks one and two have, what, three big features.
+    clip: {fileID: 8300000, guid: c71ca9da24b5e2545a4b1b383387d364, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -290,8 +290,8 @@ MonoBehaviour:
     speaker: B
     gapBefore: 1.5
     pauseLabel: 
-    text: Patients told us they check the portal five times a day for lab results. A push notification would save them that.
-    clip: {fileID: 8300000, guid: efbb60ffcc412af49815a23d916da2b9, type: 3}
+    text: So, patients told us they check the portal, like, five times a day for lab results. A push notification would save them that.
+    clip: {fileID: 8300000, guid: 05f3ad3053659d743b8c18e1e9c8472f, type: 3}
     scene: 2 Lab result alerts
     condition: 
     kitMode: 
@@ -328,8 +328,8 @@ MonoBehaviour:
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
-    text: Easy. The notification can say the test name and the value, like A one C, seven point two.
-    clip: {fileID: 8300000, guid: 235a785e6e8e2a84dbc1375fd8a8a65c, type: 3}
+    text: Oh, easy. The notification can just say the test name and the value, like, um, A one C, seven point two.
+    clip: {fileID: 8300000, guid: 80904e8bccea9d7468542eaf8817b217, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -385,8 +385,8 @@ MonoBehaviour:
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
-    text: It fits the low-effort goal. Let's put it in week three.
-    clip: {fileID: 8300000, guid: 6733de0dd2cce254695234a0c890739c, type: 3}
+    text: Yeah, it fits the low-effort goal. Let's, uh, put it in week three.
+    clip: {fileID: 8300000, guid: ff1376de7fa270242921eac67c3b2bb8, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -423,8 +423,8 @@ MonoBehaviour:
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
-    text: Okay, week three it is.
-    clip: {fileID: 8300000, guid: a2446bc0e55355d4b9a741d18edad8aa, type: 3}
+    text: Okay. Week three it is, then.
+    clip: {fileID: 8300000, guid: f11988ea406e64743995c6dc4d2b49c2, type: 3}
     scene: 
     condition: nokit
     kitMode: 
@@ -499,8 +499,8 @@ MonoBehaviour:
     speaker: B
     gapBefore: 1.5
     pauseLabel: 
-    text: For the usability test, we should use that standard ten-question survey. The one with the score out of a hundred.
-    clip: {fileID: 8300000, guid: 03998f8cf65202749ab4dc9ce86cf230, type: 3}
+    text: For the usability test, we should use that, um, standard ten-question survey. You know, the one with the score out of a hundred.
+    clip: {fileID: 8300000, guid: 59cbce79cb7b3ec468949153e19aff7c, type: 3}
     scene: 3 Usability pass mark
     condition: 
     kitMode: 
@@ -632,8 +632,8 @@ MonoBehaviour:
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
-    text: I'd aim higher than the average though, since the nurses are a harder crowd.
-    clip: {fileID: 8300000, guid: d1ad45be9f20baf4480e791ec22b36a0, type: 3}
+    text: I'd aim, hmm, a bit higher than the average though, since the nurses are a harder crowd.
+    clip: {fileID: 8300000, guid: d7eb1c78036765647bb71642e5182568, type: 3}
     scene: 
     condition: 
     kitMode: 
@@ -670,8 +670,8 @@ MonoBehaviour:
     speaker: A
     gapBefore: 1.5
     pauseLabel: 
-    text: For the appointment view, I still need to know where the data comes from.
-    clip: {fileID: 8300000, guid: 526bb6fe94a908e4691401ebf07710ba, type: 3}
+    text: For the appointment view, I, uh, I still need to know where the data actually comes from.
+    clip: {fileID: 8300000, guid: 35db4618f732e8e469e4fdedf8182819, type: 3}
     scene: 4 Where the data comes from
     condition: 
     kitMode: 
@@ -803,8 +803,8 @@ MonoBehaviour:
     speaker: A
     gapBefore: 0.5
     pauseLabel: 
-    text: I think there's some kind of standard for it. I'll look it up after this.
-    clip: {fileID: 8300000, guid: 7ddd95dc5369067489a45c850a94acb6, type: 3}
+    text: I think there's some kind of, um, standard for it? I'll look it up after this.
+    clip: {fileID: 8300000, guid: 875a437134be4614ab07c5e90efedcdb, type: 3}
     scene: 
     condition: 
     kitMode: off
@@ -936,8 +936,8 @@ MonoBehaviour:
     speaker: B
     gapBefore: 0.5
     pauseLabel: 
-    text: Good. Same time next week? Thanks, {NAME}.
-    clip: {fileID: 8300000, guid: c4ca46a6ec49774468c91001c102b078, type: 3}
+    text: Okay, good. Same time next week? Thanks, {NAME}.
+    clip: {fileID: 8300000, guid: 9c01b0afd12886042a897d5cfe3516ed, type: 3}
     scene: 
     condition: 
     kitMode: 

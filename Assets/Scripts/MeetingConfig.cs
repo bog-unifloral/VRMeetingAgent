@@ -32,6 +32,8 @@ public class MeetingConfig : ScriptableObject
     public Vector3 handPositionOffset = new Vector3(0f, -0.02f, -0.07f);
     public Vector3 eyeOffset = new Vector3(0f, 0.08f, 0.09f);
     public bool hideControllerModels = true;
+    [Tooltip("Show your own seated body. Off: only the controllers show (the body cannot follow your torso).")]
+    public bool showSelfBody = false;
 
     [Header("Microphone")]
     [Tooltip("Loudness that counts as you speaking. Watch Level on VoicePipeline > Mic Monitor during Play.")]
@@ -54,7 +56,7 @@ public class MeetingConfig : ScriptableObject
 
     [Header("Meeting")]
     public float startDelay = 2f;
-    public float endOfTurnSilence = 0.9f;
+    public float endOfTurnSilence = 1.6f;
     public float replyGap = 0.6f;
     public float bidToGoAhead = 0.6f;
     public float gapAfterAgent = 0.8f;

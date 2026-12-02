@@ -1,5 +1,9 @@
-// Kit's body: a small glowing orb. It breathes softly when idle, pulses once with the
-// pre-speech cue, and glows brighter while Kit speaks. Sits on the Agent object next to AgentVoice.
+// Kit's status light. Sits on the Agent object next to AgentVoice.
+//   Blue, breathing   idle
+//   Blue, one pulse   the cue before Kit speaks (a bid)
+//   Blue, bright      Kit is speaking
+//   Red               Kit is listening to you (left trigger held, push-to-talk)
+//   Amber, pulsing    Kit is thinking (working on its answer)
 
 using UnityEngine;
 
@@ -9,12 +13,16 @@ public class KitOrb : MonoBehaviour
     public Renderer orb;
     public Light glow;
     public Color color = new Color(0.55f, 0.8f, 1f);
+    public Color listeningColor = new Color(1f, 0.15f, 0.1f);
+    public Color thinkingColor = new Color(1f, 0.62f, 0.1f);
+    public PushToTalk pushToTalk;
     public float idleIntensity = 0.6f;
     public float speakingIntensity = 2.5f;
     public float pulseIntensity = 4f;
     public float lightRange = 0.8f;
 
     Material mat;
+    Color current;
     float level, pulse;
     bool speaking;
 
@@ -27,6 +35,8 @@ public class KitOrb : MonoBehaviour
         }
         if (glow != null) { glow.color = color; glow.range = lightRange; }
         level = idleIntensity;
+        current = color;
+        if (pushToTalk == null) pushToTalk = FindAnyObjectByType<PushToTalk>();
     }
 
     void OnEnable()
@@ -60,17 +70,23 @@ public class KitOrb : MonoBehaviour
 
     void Update()
     {
-        float breathe = speaking ? 0f : Mathf.Sin(Time.time * 1.2f) * 0.15f * idleIntensity;
-        float target = (speaking ? speakingIntensity : idleIntensity) + breathe;
+        bool listening = pushToTalk != null && pushToTalk.enabled && pushToTalk.IsListening;
+        bool thinking = pushToTalk != null && pushToTalk.enabled && pushToTalk.IsThinking;
+        Color want = listening ? listeningColor : thinking ? thinkingColor : color;
+        current = Color.Lerp(current, want, 1f - Mathf.Exp(-12f * Time.deltaTime));
+
+        float breathe = speaking || listening ? 0f
+                      : Mathf.Sin(Time.time * (thinking ? 6f : 1.2f)) * (thinking ? 0.35f : 0.15f) * idleIntensity;
+        float target = (speaking ? speakingIntensity : listening ? speakingIntensity * 0.8f : idleIntensity * (thinking ? 1.5f : 1f)) + breathe;
         level = Mathf.Lerp(level, target, 1f - Mathf.Exp(-6f * Time.deltaTime));
         pulse = Mathf.MoveTowards(pulse, 0f, Time.deltaTime * 2.5f);
         float value = level + pulse * pulseIntensity;
 
         if (mat != null)
         {
-            mat.SetColor("_EmissionColor", color * value);
-            mat.SetColor("_BaseColor", Color.Lerp(Color.white, color, 0.5f));
+            mat.SetColor("_EmissionColor", current * value);
+            mat.SetColor("_BaseColor", Color.Lerp(Color.white, current, 0.5f));
         }
-        if (glow != null) glow.intensity = value * 0.4f;
+        if (glow != null) { glow.color = current; glow.intensity = value * 0.4f; }
     }
 }

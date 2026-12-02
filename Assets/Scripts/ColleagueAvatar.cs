@@ -4,6 +4,8 @@
 //   - Gaze:    turns the head to whoever is speaking (the other colleague, Kit, or you),
 //              and between you and the other colleague while speaking.
 //   - Nods:    sometimes nods when someone else finishes a line.
+//   - Variety: each colleague starts the idle animation at a random point and runs it at a slightly
+//              different speed, looks at you when you speak, and glances at the other colleague now and then.
 // Tune the numbers in the Inspector during Play mode, then copy them back (Play mode changes are not saved).
 
 using UnityEngine;
@@ -38,8 +40,14 @@ public class ColleagueAvatar : MonoBehaviour
     [Tooltip("While speaking, how often the gaze moves between you and the other colleague, in seconds.")]
     public Vector2 speakingGlance = new Vector2(1.5f, 3.5f);
 
+    [Tooltip("When nobody speaks: seconds between glances at the other colleague, and how long a glance lasts.")]
+    public Vector2 idleGlanceEvery = new Vector2(3f, 8f);
+    public float idleGlanceLength = 1.2f;
+
     [Header("Reactions")]
     [Range(0f, 1f)] public float nodChance = 0.35f;
+    [Tooltip("Animation speed is picked at random in this range, so the two colleagues do not move in step.")]
+    public Vector2 animSpeed = new Vector2(0.9f, 1.1f);
 
     static readonly int TalkingId = Animator.StringToHash("Talking");
     static readonly int NodId = Animator.StringToHash("Nod");
@@ -53,6 +61,7 @@ public class ColleagueAvatar : MonoBehaviour
     Vector3 lookPos;
     bool lookAtUserWhileSpeaking = true;
     float nextGlance;
+    float nextIdleGlance, idleGlanceUntil;
 
     void Awake()
     {
@@ -78,6 +87,15 @@ public class ColleagueAvatar : MonoBehaviour
     {
         if (Camera.main != null) user = Camera.main.transform;
         lookPos = Target();
+        nextIdleGlance = Time.time + Random.Range(idleGlanceEvery.x, idleGlanceEvery.y);
+        StartCoroutine(Desync());
+    }
+
+    System.Collections.IEnumerator Desync()
+    {
+        yield return null;   // the Animator has its first state after one frame
+        anim.speed = Random.Range(animSpeed.x, animSpeed.y);
+        anim.Play(anim.GetCurrentAnimatorStateInfo(0).fullPathHash, 0, Random.value);
     }
 
     void Update()
@@ -100,10 +118,22 @@ public class ColleagueAvatar : MonoBehaviour
 
         if (talking)
             return lookAtUserWhileSpeaking || otherColleagueHead == null ? userPos : otherColleagueHead.position;
+        if (meeting != null && meeting.mic != null && meeting.mic.IsSpeaking)
+            return userPos;   // you are talking: look at you
         if (meeting != null && meeting.IsColleagueSpeaking && meeting.CurrentSpeaker != speakerId && otherColleagueHead != null)
             return otherColleagueHead.position;
         if (agent != null && agent.IsSpeaking && kit != null)
             return kit.position;
+        // Nobody speaks: mostly look at you, now and then glance at the other colleague.
+        if (otherColleagueHead != null)
+        {
+            if (Time.time > nextIdleGlance)
+            {
+                idleGlanceUntil = Time.time + idleGlanceLength;
+                nextIdleGlance = Time.time + Random.Range(idleGlanceEvery.x, idleGlanceEvery.y);
+            }
+            if (Time.time < idleGlanceUntil) return otherColleagueHead.position;
+        }
         return userPos;
     }
 
